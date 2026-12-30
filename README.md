@@ -6,10 +6,13 @@ Un jukebox pour écouter la musique de ton NAS Synology sur une tablette ou un t
 
 - **File d'attente :** chacun ajoute, déplace ou retire des titres.
 - **DJ virtuel :** il enchaîne les morceaux en fondu selon un style, une époque ou un artiste. Les titres demandés passent en premier.
+- **Disque qui tourne :** la lecture en grand montre un vinyle avec son bras, ou un CD, décorés avec la pochette de l'album.
 - **Classement :** par artiste, par année ou par date d'ajout, avec recherche et favoris.
 - **Rien à préparer :** le paquet lit tes dossiers et fait la liste tout seul.
 
 ![Le DJ virtuel](captures/dj-virtuel.jpg)
+
+![Le vinyle pendant la lecture](captures/vinyle.jpg)
 
 ## Ce qu'il faut
 
@@ -37,7 +40,7 @@ Sur la tablette, ouvre `http://ADRESSE-DU-NAS:8091`, puis ajoute la page à l'é
 - Pour changer de dossier de musique, désinstalle le paquet puis réinstalle-le. Ta musique n'est pas touchée.
 - Si le pare-feu de DSM est actif, autorise « Jukebox du salon » pour ton réseau local.
 
-Le jukebox a été essayé seulement sur un DS218 avec DSM 7.4.1. La recherche de pochettes est nouvelle dans la version 1.1.0. Si quelque chose ne marche pas chez toi, ouvre une [issue](../../issues) avec ton modèle de NAS, ta version de DSM et le message affiché.
+Le jukebox a été essayé seulement sur un DS218 avec DSM 7.4.1. Le disque qui tourne est nouveau dans la version 1.2.0. Si quelque chose ne marche pas chez toi, ouvre une [issue](../../issues) avec ton modèle de NAS, ta version de DSM et le message affiché.
 
 ## Pour les curieux
 

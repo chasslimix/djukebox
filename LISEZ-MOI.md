@@ -20,6 +20,7 @@ Le jukebox reconnaît tout seul le rangement Artiste / Album / Titres et les dos
 - **Il n'y a pas de mot de passe.** Tous les appareils de la maison peuvent écouter la musique. N'ouvre pas le port 8091 sur ta box. Pour l'extérieur, utilise un VPN comme Tailscale.
 - Le jukebox ne demande qu'un droit de lecture sur le dossier : il ne modifie et n'efface aucun morceau.
 - La musique est relue chaque nuit à 4 h. Pour ne pas attendre, touche **Actualiser la musique**, en bas de l'accueil.
+- **Disque :** pendant la lecture, touche la pochette en bas à gauche pour voir tourner un vinyle ou un CD. Chaque appareil retient son choix, et tu peux revenir à la simple pochette.
 - **Pochettes :** par défaut, le jukebox n'affiche que les images rangées avec tes albums. À l'installation, tu peux lui demander de chercher celles qui manquent sur Deezer. Il envoie alors le nom de l'artiste et de l'album. Les images sont gardées dans le dossier du paquet, pas dans ta musique.
 - Pour changer de dossier de musique, désinstalle le paquet puis réinstalle-le. Ta musique n'est pas touchée.
 - Si le pare-feu de DSM est actif, autorise « Jukebox du salon » pour ton réseau local.
