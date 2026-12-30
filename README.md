@@ -1,0 +1,56 @@
+# Jukebox du salon
+
+Un jukebox pour écouter la musique de ton NAS Synology sur une tablette ou un téléphone. La tablette reste dans le salon et les invités choisissent les titres suivants.
+
+![L'accueil du jukebox sur une tablette](captures/accueil.jpg)
+
+- **File d'attente :** chacun ajoute, déplace ou retire des titres.
+- **DJ virtuel :** il enchaîne les morceaux en fondu selon un style, une époque ou un artiste. Les titres demandés passent en premier.
+- **Classement :** par artiste, par année ou par date d'ajout, avec recherche et favoris.
+- **Rien à préparer :** le paquet lit tes dossiers et fait la liste tout seul.
+
+![Le DJ virtuel](captures/dj-virtuel.jpg)
+
+## Ce qu'il faut
+
+- Un NAS Synology avec DSM 7. Le paquet ne s'installe pas sur un PC.
+- De la musique en MP3, M4A, FLAC, OGG ou WAV dans un dossier partagé. Les fichiers WMA, AIFF et MPC ne sont pas affichés.
+
+Le jukebox reconnaît le rangement Artiste / Album / Titres et les dossiers nommés Albums, Compilations, « 01 - Albums », etc.
+
+## Installer
+
+1. Télécharge le fichier `.spk` de la [dernière version](../../releases/latest).
+2. Dans DSM, ouvre **Centre de paquets**, puis **Installation manuelle**, et choisis ce fichier.
+3. DSM prévient que l'éditeur n'est pas vérifié par Synology. C'est normal pour un paquet distribué hors de son catalogue. Le code est ici si tu veux le lire avant de continuer.
+4. Indique le nom de ton dossier de musique, puis valide.
+5. Ouvre **Jukebox du salon** dans le menu de DSM. La première lecture prend quelques minutes : environ 4 minutes pour 22 000 titres sur un DS218.
+
+Sur la tablette, ouvre `http://ADRESSE-DU-NAS:8091`, puis ajoute la page à l'écran d'accueil.
+
+## À savoir
+
+- **Il n'y a pas de mot de passe.** Tous les appareils de la maison peuvent écouter la musique. N'ouvre pas le port 8091 sur ta box. Pour l'extérieur, utilise un VPN comme Tailscale.
+- Le jukebox ne demande qu'un droit de lecture : il ne modifie, ne déplace et n'efface aucun morceau.
+- La musique est relue chaque nuit à 4 h. Pour ne pas attendre, touche **Actualiser la musique**, en bas de l'accueil.
+- Les pochettes affichées sont les images rangées avec les albums. Le jukebox n'en cherche pas sur Internet.
+- Pour changer de dossier de musique, désinstalle le paquet puis réinstalle-le. Ta musique n'est pas touchée.
+- Si le pare-feu de DSM est actif, autorise « Jukebox du salon » pour ton réseau local.
+
+C'est une première version, essayée seulement sur un DS218 avec DSM 7.4.1. Si quelque chose ne marche pas chez toi, ouvre une [issue](../../issues) avec ton modèle de NAS, ta version de DSM et le message affiché.
+
+## Pour les curieux
+
+Python 3 et une page HTML, sans aucune dépendance à installer.
+
+| Fichier | Rôle |
+|---|---|
+| `cible/app/serveur.py` | Envoie la page et les morceaux, et refuse les adresses venant d'Internet |
+| `cible/app/maj_jukebox.py` | Lit les dossiers et fabrique la liste des albums |
+| `cible/app/genres_albums.py` | Lit les genres pour le DJ virtuel |
+| `cible/page/` | La page du jukebox |
+| `conf/`, `scripts/`, `WIZARD_UIFILES/` | Droits, démarrage et questions d'installation pour DSM |
+
+`python3 fabrique.py` fabrique le fichier `.spk`.
+
+Licence [MIT](LICENSE).
