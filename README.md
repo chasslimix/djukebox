@@ -5,6 +5,7 @@ Un jukebox pour écouter la musique de ton NAS Synology sur une tablette ou un t
 ![L'accueil du jukebox sur une tablette](captures/accueil.jpg)
 
 - **File d'attente :** chacun ajoute, déplace ou retire des titres.
+- **Télécommande :** les téléphones commandent la tablette, avec la même file d'attente pour tout le monde.
 - **DJ virtuel :** il enchaîne les morceaux en fondu selon un style, une époque ou un artiste. Les titres demandés passent en premier.
 - **Disque qui tourne :** la lecture en grand montre un vinyle avec son bras, ou un CD, décorés avec la pochette de l'album.
 - **Classement :** par artiste, par année ou par date d'ajout, avec recherche et favoris.
@@ -33,14 +34,15 @@ Sur la tablette, ouvre `http://ADRESSE-DU-NAS:8091`, puis ajoute la page à l'é
 
 ## À savoir
 
-- **Il n'y a pas de mot de passe.** Tous les appareils de la maison peuvent écouter la musique. N'ouvre pas le port 8091 sur ta box. Pour l'extérieur, utilise un VPN comme Tailscale.
+- **Télécommande :** sur la tablette, touche le bouton en forme d'écran, en bas à droite, puis **Faire de cet appareil le jukebox**. Sur un téléphone, touche le même bouton, puis **Sur le jukebox du salon**. Le jukebox doit rester ouvert sur la tablette.
+- **Il n'y a pas de mot de passe.** Tous les appareils de la maison peuvent écouter la musique et commander le jukebox. N'ouvre pas le port 8091 sur ta box. Pour l'extérieur, utilise un VPN comme Tailscale.
 - Le jukebox ne demande qu'un droit de lecture : il ne modifie, ne déplace et n'efface aucun morceau.
 - La musique est relue chaque nuit à 4 h. Pour ne pas attendre, touche **Actualiser la musique**, en bas de l'accueil.
 - **Pochettes :** par défaut, le jukebox n'affiche que les images rangées avec les albums. À l'installation, tu peux lui demander de chercher celles qui manquent sur Deezer, chaque nuit. Il envoie alors le nom de l'artiste et de l'album. Les images sont gardées dans le dossier du paquet, pas dans ta musique. Les albums rares ou mal nommés resteront sans pochette.
 - Pour changer de dossier de musique, désinstalle le paquet puis réinstalle-le. Ta musique n'est pas touchée.
 - Si le pare-feu de DSM est actif, autorise « Jukebox du salon » pour ton réseau local.
 
-Le jukebox a été essayé seulement sur un DS218 avec DSM 7.4.1. Le disque qui tourne est nouveau dans la version 1.2.0. Si quelque chose ne marche pas chez toi, ouvre une [issue](../../issues) avec ton modèle de NAS, ta version de DSM et le message affiché.
+Le jukebox a été essayé seulement sur un DS218 avec DSM 7.4.1. La télécommande est nouvelle dans la version 1.3.0. Si quelque chose ne marche pas chez toi, ouvre une [issue](../../issues) avec ton modèle de NAS, ta version de DSM et le message affiché.
 
 ## Pour les curieux
 
@@ -52,6 +54,7 @@ Python 3 et une page HTML, sans aucune dépendance à installer.
 | `cible/app/maj_jukebox.py` | Lit les dossiers et fabrique la liste des albums |
 | `cible/app/genres_albums.py` | Lit les genres pour le DJ virtuel |
 | `cible/app/pochettes_web.py` | Cherche les pochettes manquantes sur Deezer, si l'option est cochée |
+| `cible/app/telecommande.py` | Fait passer les ordres des téléphones à la tablette |
 | `cible/page/` | La page du jukebox |
 | `conf/`, `scripts/`, `WIZARD_UIFILES/` | Droits, démarrage et questions d'installation pour DSM |
 
