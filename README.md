@@ -33,11 +33,11 @@ Sur la tablette, ouvre `http://ADRESSE-DU-NAS:8091`, puis ajoute la page à l'é
 - **Il n'y a pas de mot de passe.** Tous les appareils de la maison peuvent écouter la musique. N'ouvre pas le port 8091 sur ta box. Pour l'extérieur, utilise un VPN comme Tailscale.
 - Le jukebox ne demande qu'un droit de lecture : il ne modifie, ne déplace et n'efface aucun morceau.
 - La musique est relue chaque nuit à 4 h. Pour ne pas attendre, touche **Actualiser la musique**, en bas de l'accueil.
-- Les pochettes affichées sont les images rangées avec les albums. Le jukebox n'en cherche pas sur Internet.
+- **Pochettes :** par défaut, le jukebox n'affiche que les images rangées avec les albums. À l'installation, tu peux lui demander de chercher celles qui manquent sur Deezer, chaque nuit. Il envoie alors le nom de l'artiste et de l'album. Les images sont gardées dans le dossier du paquet, pas dans ta musique. Les albums rares ou mal nommés resteront sans pochette.
 - Pour changer de dossier de musique, désinstalle le paquet puis réinstalle-le. Ta musique n'est pas touchée.
 - Si le pare-feu de DSM est actif, autorise « Jukebox du salon » pour ton réseau local.
 
-C'est une première version, essayée seulement sur un DS218 avec DSM 7.4.1. Si quelque chose ne marche pas chez toi, ouvre une [issue](../../issues) avec ton modèle de NAS, ta version de DSM et le message affiché.
+Le jukebox a été essayé seulement sur un DS218 avec DSM 7.4.1. La recherche de pochettes est nouvelle dans la version 1.1.0. Si quelque chose ne marche pas chez toi, ouvre une [issue](../../issues) avec ton modèle de NAS, ta version de DSM et le message affiché.
 
 ## Pour les curieux
 
@@ -48,6 +48,7 @@ Python 3 et une page HTML, sans aucune dépendance à installer.
 | `cible/app/serveur.py` | Envoie la page et les morceaux, et refuse les adresses venant d'Internet |
 | `cible/app/maj_jukebox.py` | Lit les dossiers et fabrique la liste des albums |
 | `cible/app/genres_albums.py` | Lit les genres pour le DJ virtuel |
+| `cible/app/pochettes_web.py` | Cherche les pochettes manquantes sur Deezer, si l'option est cochée |
 | `cible/page/` | La page du jukebox |
 | `conf/`, `scripts/`, `WIZARD_UIFILES/` | Droits, démarrage et questions d'installation pour DSM |
 
