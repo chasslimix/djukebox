@@ -14,4 +14,13 @@
   }, {
     "desc": "<b>Important :</b> le jukebox n'a pas de mot de passe. Tous les appareils de ta maison pourront écouter cette musique. N'ouvre pas le port 8091 sur ta box."
   }]
+}, {
+  "step_title": "Pochettes",
+  "items": [{
+    "desc": "Le jukebox affiche les images rangées avec tes albums. Il peut aussi chercher celles qui manquent sur Deezer, chaque nuit."
+  }, {
+    "type": "multiselect",
+    "desc": "Dans ce cas, le nom de l'artiste et de l'album est envoyé à Deezer. Rien d'autre n'est transmis et ton dossier de musique n'est pas modifié. À chaque mise à jour du paquet, coche de nouveau la case si tu veux garder cette recherche.",
+    "subitems": [{"key": "wizard_pochettes", "desc": "Chercher les pochettes manquantes sur Deezer", "defaultValue": false}]
+  }]
 }]

@@ -31,4 +31,13 @@
     "desc": "Dossiers à ne pas afficher, séparés par des virgules. Par exemple : Podcasts, Livres audio",
     "subitems": [{"key": "wizard_ignorer", "desc": "Dossiers à ignorer", "defaultValue": ""}]
   }]
+}, {
+  "step_title": "Pochettes",
+  "items": [{
+    "desc": "Le jukebox affiche les images rangées avec tes albums. Il peut aussi chercher celles qui manquent sur Deezer, chaque nuit."
+  }, {
+    "type": "multiselect",
+    "desc": "Dans ce cas, le nom de l'artiste et de l'album est envoyé à Deezer. Rien d'autre n'est transmis et ton dossier de musique n'est pas modifié.",
+    "subitems": [{"key": "wizard_pochettes", "desc": "Chercher les pochettes manquantes sur Deezer", "defaultValue": false}]
+  }]
 }]
