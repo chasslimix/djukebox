@@ -5,6 +5,7 @@
 - Repond seulement aux appareils du reseau local ou d'un VPN : une adresse venant d'Internet est refusee.
 - Ne modifie jamais la musique : le paquet n'a qu'un droit de lecture sur le dossier partage.
 - Relit la musique au demarrage, chaque nuit a 4 h, et quand on touche "Actualiser".
+- Fait passer les ordres des telephones a la tablette (telecommande.py).
 - Si c'est choisi a l'installation, cherche ensuite sur Deezer les pochettes manquantes.
 """
 import glob
@@ -19,6 +20,8 @@ import sys
 import threading
 import time
 import urllib.parse
+
+import telecommande
 
 APP = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(os.path.dirname(APP), 'page')
@@ -165,8 +168,13 @@ class Reponse(http.server.BaseHTTPRequestHandler):
         if not self.autorise():
             return
         self.close_connection = True
-        # L'en-tete maison empeche un autre site web de declencher la lecture
-        if self.path != '/Jukebox/actualiser' or self.headers.get('X-Jukebox') != '1':
+        # L'en-tete maison empeche un autre site web de declencher la lecture ou de donner un ordre
+        if self.headers.get('X-Jukebox') != '1':
+            return self.simple(404, b'404')
+        chemin = self.path.split('?', 1)[0]
+        if chemin.startswith('/Jukebox/tele/'):
+            return telecommande.post(self, chemin[len('/Jukebox/tele/'):])
+        if chemin != '/Jukebox/actualiser':
             return self.simple(404, b'404')
         if not Etat.encours:
             Etat.encours = True
@@ -194,6 +202,8 @@ class Reponse(http.server.BaseHTTPRequestHandler):
     do_HEAD = do_GET
 
     def page(self, nom):
+        if nom.startswith('tele/'):
+            return telecommande.get(self, nom[len('tele/'):])
         if nom == 'etat.json':
             e = {'encours': Etat.encours, 'erreur': Etat.erreur, 'fin': Etat.fin, 'albums': Etat.albums, 'version': Etat.version}
             return self.simple(200, json.dumps(e).encode('utf-8'), TYPES['.json'], Cache_Control='no-store')
