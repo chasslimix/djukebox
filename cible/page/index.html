@@ -112,6 +112,10 @@ footer{grid-column:1/-1;background:var(--haut);display:grid;grid-template-column
 .contour{border:1px solid var(--trait);font-weight:600;border-radius:24px;padding:0 20px}
 #plein{color:var(--texte);padding:0 10px}#plein svg{display:block;width:26px;height:26px;fill:currentColor}
 #ouvrir,#fermer{display:none}
+#ou{color:var(--texte);padding:0 10px}#ou svg{display:block;width:26px;height:26px;fill:currentColor}#ou[aria-pressed=true]{color:var(--ambre)}
+#oupan{position:fixed;right:16px;bottom:112px;z-index:8;width:min(360px,100vw - 32px);max-height:calc(100vh - 130px);overflow:auto;background:var(--haut);border:1px solid var(--trait);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 50px #000a}
+#oupan h2{font-size:22px}#oupan p{margin:0;color:var(--doux)}#oupan .adr{color:var(--texte);font-weight:600;overflow-wrap:anywhere;user-select:text}
+.lieu{text-align:left;border:1px solid var(--trait);min-height:58px;padding:8px 16px}.lieu>*{display:block}.lieu small{color:var(--doux)}.lieu[aria-pressed=true]{border:2px solid var(--ambre)}
 #msg{position:fixed;left:50%;bottom:112px;transform:translate(-50%,24px);background:var(--texte);color:#1c1411;padding:13px 22px;border-radius:26px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;max-width:88vw}
 #msg.on{opacity:1;transform:translate(-50%,0)}
 main{grid-area:1/1}aside{grid-area:1/2}footer{grid-row:2;z-index:6}#msg{z-index:9}
@@ -147,9 +151,9 @@ main{grid-area:1/1}aside{grid-area:1/2}footer{grid-row:2;z-index:6}#msg{z-index:
 @container (min-aspect-ratio:6/5){.gi{flex-direction:row;gap:5cqw;padding:20px 5cqw 28px;text-align:left}.scene{--c:min(44cqw,100cqh - 48px)}.gt .actions{justify-content:flex-start}.gt{flex:0 1 auto}}
 @media(max-width:1000px){body{grid-template-columns:minmax(0,1fr)}aside{display:none;position:fixed;inset:0 0 88px auto;width:min(380px,100vw);z-index:5}aside.on{display:flex}#ouvrir,#fermer{display:inline-block;font-weight:600}#temps{display:none}.cmd{gap:2px}.cmd button{padding:0 10px}.barre{flex-wrap:wrap}.barre #q{order:3;flex-basis:100%}}
 @media(max-width:640px){.barre,#vue,footer{padding-left:14px;padding-right:14px}.entete{align-items:flex-start;gap:14px}.entete .poch{width:110px}footer{gap:8px}#encours .poch{width:48px;border-radius:6px}#encours{gap:10px}.grille{grid-template-columns:repeat(auto-fill,minmax(134px,1fr))}.barre nav button{padding:0 9px}}
-@media(max-width:780px){footer{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;z-index:6}#encours{grid-area:1/1}.droite{grid-area:1/2}.cmd{grid-area:2/1/auto/-1;justify-content:center;gap:6px}aside{bottom:0;padding-bottom:146px}#msg{bottom:166px}}
+@media(max-width:780px){footer{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;z-index:6}#encours{grid-area:1/1}.droite{grid-area:1/2}.cmd{grid-area:2/1/auto/-1;justify-content:center;gap:6px}aside{bottom:0;padding-bottom:146px}#msg,#oupan{bottom:166px}.droite{gap:2px}}
 @media(max-width:640px){.barre{gap:6px}.barre nav{gap:0;flex-basis:100%;justify-content:space-between}.barre nav button{padding:0 6px;font-size:15px}.barre #q{flex-basis:0}#ouvrir{order:4;padding:0 6px;font-size:15px;white-space:nowrap}}
-@media(max-height:480px) and (min-width:600px) and (max-width:1000px){.barre{flex-wrap:nowrap;padding-top:6px;padding-bottom:6px}.barre #q{order:0;flex-basis:0}.barre nav{flex-basis:auto}.barre nav button{padding:0 8px}#ouvrir{order:0;white-space:nowrap}footer{grid-template-columns:minmax(0,1fr) auto auto;gap:8px;padding-top:6px;padding-bottom:6px}#encours{grid-area:1/1}.cmd{grid-area:1/2}.droite{grid-area:1/3}#encours .poch{display:none}aside{bottom:0;padding-bottom:72px}footer{z-index:6}#msg{bottom:84px}}
+@media(max-height:480px) and (min-width:600px) and (max-width:1000px){.barre{flex-wrap:nowrap;padding-top:6px;padding-bottom:6px}.barre #q{order:0;flex-basis:0}.barre nav{flex-basis:auto}.barre nav button{padding:0 8px}#ouvrir{order:0;white-space:nowrap}footer{grid-template-columns:minmax(0,1fr) auto auto;gap:8px;padding-top:6px;padding-bottom:6px}#encours{grid-area:1/1}.cmd{grid-area:1/2}.droite{grid-area:1/3}#encours .poch{display:none}aside{bottom:0;padding-bottom:72px}footer{z-index:6}#msg,#oupan{bottom:84px}#oupan{max-height:calc(100vh - 96px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -168,8 +172,9 @@ main{grid-area:1/1}aside{grid-area:1/2}footer{grid-row:2;z-index:6}#msg{z-index:
   <input type="range" id="prog" min="0" max="1000" value="0" step="1" aria-label="Position dans le morceau" disabled>
   <button id="encours" aria-label="Voir la pochette en grand"></button>
   <div class="cmd" id="cmd"><button id="precedent" aria-label="Titre précédent"><svg viewBox="0 0 24 24"><path d="M19 4L8 12l11 8zM4 4h3v16H4z"/></svg></button><button id="recule" class="saut" aria-label="Reculer de 10 secondes">−10 s</button><button id="lecture" aria-label="Lecture ou pause"></button><button id="avance" class="saut" aria-label="Avancer de 10 secondes">+10 s</button><button id="suivant" aria-label="Titre suivant"><svg viewBox="0 0 24 24"><path d="M5 4l11 8-11 8zM17 4h3v16h-3z"/></svg></button></div>
-  <div class="droite"><span id="temps"></span><button id="plein" aria-label="Plein écran" hidden><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button><span id="aime" style="display:contents"></span></div>
+  <div class="droite"><span id="temps"></span><button id="ou" aria-label="Où jouer la musique" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M2 5h13v2H4v9h7v2H2zM17 8h5v12h-9V8zm-2 2v8h5v-8zM16.200 13a1.300 1.300 0 1 0 2.600 0a1.300 1.300 0 1 0-2.600 0z" fill-rule="evenodd"/></svg></button><button id="plein" aria-label="Plein écran" hidden><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button><span id="aime" style="display:contents"></span></div>
 </footer>
+<div id="oupan" role="group" aria-label="Choix de l'appareil" hidden></div>
 <div id="msg" role="status"></div>
 <script>
 // Demande au NAS la version actuelle de la liste, pour ne jamais afficher une ancienne copie gardee par le navigateur
@@ -194,6 +199,8 @@ const vrais=A.filter(a=>a.c==='01'&&a.t!=='Titres isolés'), compils=A.filter(a=
 const artistes=[...A.filter(a=>a.c==='01').reduce((m,a)=>(m.get(a.a)||m.set(a.a,[]).get(a.a)).push(a)&&m,new Map())].sort((x,y)=>x[0].localeCompare(y[0],'fr'));
 const melange=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l};
 const longs=vrais.filter(a=>a.s.length>4), accueil=melange(longs.length>5?longs:vrais).slice(0,12), accueilC=melange(compils.filter(a=>a.s.length>9)).slice(0,6);
+// distant : cet appareil commande le jukebox ; roleJ : cet appareil est le jukebox
+let distant=null, roleJ=false, bloque=false;
 let file=[], cours=null, joue=false, vue={v:'accueil'}, piles=[], aVider=0;
 // Favoris : enregistres sur cet appareil, par chemin de fichier (dossier/fichier pour un titre, dossier/ pour un album)
 const CLE='jukebox-favoris', cleT=(a,i)=>a.d+'/'+a.f[i], cleA=a=>a.d+'/';
@@ -240,10 +247,10 @@ function dessine(garde){const z=$('#vue'),haut=z.scrollTop;let h='';const v=vue.
   document.querySelectorAll('.barre nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 
 function etat(){
-  $('#nb').textContent=file.length;
-  $('#file').innerHTML=file.slice(0,100).map((x,i)=>{const a=A[x.a];return `<div class="el">${poch(a)}<div><b>${esc(a.s[x.i])}</b><small>${esc(a.a||a.t)}</small></div>${i?`<button data-monte="${i}" aria-label="Passer en premier">↑</button>`:''}<button data-ote="${i}" aria-label="Retirer ${esc(a.s[x.i])} de la file">✕</button></div>`}).join('')+(file.length>100?`<p class="vide" style="padding:14px 10px">Et ${file.length-100} autres titres ensuite.</p>`:'')||'<p class="vide" style="padding:14px 10px">La file est vide. Touche un titre pour l\'ajouter.</p>';
-  $('#encours').innerHTML=cours?`${poch(A[cours.a])}<div><b>${esc(A[cours.a].s[cours.i])}</b><small>${esc(A[cours.a].a||A[cours.a].t)}</small></div>`:'<div><b>Choisis le premier titre</b><small>La musique démarre dès que tu en touches un</small></div>';
-  $('#encours').disabled=!cours;peintGrand();
+  $('#nb').textContent=total();
+  $('#file').innerHTML=file.slice(0,100).map((x,i)=>{const a=A[x.a];return `<div class="el">${poch(a)}<div><b>${esc(a.s[x.i])}</b><small>${esc(a.a||a.t)}</small></div>${i?`<button data-monte="${i}" aria-label="Passer en premier">↑</button>`:''}<button data-ote="${i}" aria-label="Retirer ${esc(a.s[x.i])} de la file">✕</button></div>`}).join('')+(total()>100?`<p class="vide" style="padding:14px 10px">Et ${total()-100} autres titres ensuite.</p>`:'')||'<p class="vide" style="padding:14px 10px">La file est vide. Touche un titre pour l\'ajouter.</p>';
+  $('#encours').innerHTML=cours?`${poch(A[cours.a])}<div><b>${esc(A[cours.a].s[cours.i])}</b><small>${distant?'Jukebox : ':''}${esc(A[cours.a].a||A[cours.a].t)}</small></div>`:distant?`<div><b>${la?'Rien ne joue sur le jukebox':'Jukebox pas ouvert'}</b><small>${la?'Touche un titre pour le lancer':'Ouvre-le sur la tablette du salon'}</small></div>`:'<div><b>Choisis le premier titre</b><small>La musique démarre dès que tu en touches un</small></div>';
+  if(roleJ)publie();$('#encours').disabled=!cours;peintGrand();
   $('#prog').disabled=!cours;$('#vider').hidden=!file.length;
   $('#aime').innerHTML=cours?coeur(cleT(A[cours.a],cours.i),A[cours.a].s[cours.i]):'';
   $('#lecture').innerHTML=`<svg viewBox="0 0 24 24"><path d="${joue?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z'}"/></svg>`;
@@ -269,7 +276,7 @@ function lance(t){const but=joue&&!echange?1:0,dt=quandTrame?Math.min(.2,Math.ma
   if(rotation){if(elan){rotation.playbackRate=elan;if(rotation.playState!=='running')rotation.play()}else rotation.pause()}
   trame=elan===but||$('#grand').hidden?0:requestAnimationFrame(lance);if(!trame)quandTrame=0}
 // Le bras avance avec le morceau, par petits pas pour laisser le mouvement se finir
-function bras(vite){if($('#grand').hidden||forme!=='vinyle')return;const p=son.duration?Math.min(1,son.currentTime/son.duration):0,x=joue&&!echange?12.3+19.7*p:-4,t=Date.now();
+function bras(vite){if($('#grand').hidden||forme!=='vinyle')return;const m=temps(),p=m.d?Math.min(1,m.c/m.d):0,x=joue&&!echange?12.3+19.7*p:-4,t=Date.now();
   if(Math.abs(x-angleBras)<.12||!vite&&t-quandBras<900)return;angleBras=x;quandBras=t;$('#tige').style.transform=`rotate(${x}deg)`}
 async function changeDisque(a){const g=tourGen,s=sens,vieux=disque;sens=1;echange=true;bras(true);if(forme==='vinyle'&&!calme.matches)await attente(550);if(g!==tourGen)return;
   a=A[cours.a];const d=fabrique(a),duree=calme.matches?0:820,o={duration:duree,easing:'cubic-bezier(.6,0,.25,1)',fill:'both'},r=forme==='pochette'?0:300;$('#places').append(d);pose(d,a);
@@ -282,26 +289,32 @@ function fermeGrand(){if($('#grand').hidden)return;$('#grand').hidden=true;if(hi
 addEventListener('popstate',()=>{$('#grand').hidden=true});
 addEventListener('keydown',e=>{if(e.key==='Escape')fermeGrand()});
 $('#gi').addEventListener('click',e=>{if(e.target.closest('.scene'))fermeGrand()});
+const total=()=>distant?distant.n:file.length;
+// Position dans le morceau : celle de cet appareil, ou celle du jukebox qu'il commande
+const temps=()=>distant?{d:distant.d,c:Math.min(distant.d,distant.p+(joue?(performance.now()-distant.t)/1000:0))}:{d:son.duration,c:son.currentTime};
+function met(j){if(distant)return ordre('lecture',{j});joue=j;if(!joue)finFondu();joue?son.play().catch(e=>{if(e.name==='NotAllowedError'){joue=false;bloque=true;etat()}}):son.pause();etat()}
+function vide(){if(distant)return ordre('vide',{},'File vidée');file=[];etat();dessine(1);dis('File vidée')}
 // Deux lecteurs : l'un joue pendant que l'autre prepare le titre suivant, pour les enchainements en fondu du DJ
 const lecteurs=[new Audio(),new Audio()], autre=()=>lecteurs[son===lecteurs[0]?1:0];let son=lecteurs[0], rates=0;
 const sur=(t,f)=>lecteurs.forEach(x=>x.addEventListener(t,()=>{if(x===son)f()}));
 const mn=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"";
 function libere(x){x.pause();if(x.getAttribute('src')!==null){x.removeAttribute('src');x.load()}}
-function jouer(){finFondu();pret=null;essais=0;libere(autre());son.volume=1;const a=A[cours.a];son.src=url(a,a.f[cours.i]);son.play().catch(e=>{if(e.name==="NotAllowedError"){joue=false;etat();dis("Touche un titre pour lancer la musique")}});annonce()}
+function jouer(){finFondu();pret=null;essais=0;libere(autre());son.volume=1;const a=A[cours.a];son.src=url(a,a.f[cours.i]);son.play().catch(e=>{if(e.name==="NotAllowedError"){joue=false;bloque=true;etat();dis("Touche un titre pour lancer la musique")}});annonce()}
 function annonce(){const a=A[cours.a];if(dj)djNote(cours);
   if("mediaSession"in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:a.s[cours.i],artist:a.a||a.t,album:a.t})}
 sur("ended",()=>suivant());
 sur("playing",()=>{rates=0});
-sur("error",()=>{if(son.getAttribute('src')===null)return;if(!cours)return;rates++;if(rates>=5){joue=false;etat();return dis("La musique est inaccessible. Vérifie le NAS et le Wi-Fi.")}dis("Titre illisible, on passe au suivant");setTimeout(()=>{if(joue)suivant()},1200)});
-function saute(s){if(!cours||!isFinite(son.duration))return;son.currentTime=Math.max(0,Math.min(son.duration-1,son.currentTime+s))}
-function precedent(){if(!cours)return;if(son.currentTime>5||!passes.length){son.currentTime=0;return}file.unshift(cours);cours=passes.pop();sens=-1;joue=true;jouer();etat();if(LISTES.includes(vue.v))dessine(1)}
+sur("error",()=>{if(son.getAttribute('src')===null)return;if(!cours)return;rates++;if(rates>=5){joue=false;etat();return dis("La musique est inaccessible. Vérifie le NAS et le Wi-Fi.")}dis("Titre illisible, on passe au suivant");setTimeout(()=>{if(joue&&!distant)suivant()},1200)});
+function saute(s){if(distant)return ordre('saute',{s});if(!cours||!isFinite(son.duration))return;son.currentTime=Math.max(0,Math.min(son.duration-1,son.currentTime+s))}
+function precedent(){if(distant)return ordre('precedent');if(!cours)return;if(son.currentTime>5||!passes.length){son.currentTime=0;return}file.unshift(cours);cours=passes.pop();sens=-1;joue=true;jouer();etat();if(LISTES.includes(vue.v))dessine(1)}
 const pe=()=>{$("#plein").hidden=!document.fullscreenEnabled||!!document.fullscreenElement||matchMedia("(display-mode:fullscreen)").matches};document.addEventListener("fullscreenchange",pe);pe();
 document.addEventListener("click",e=>{const c=e.composedPath(),q=$("#cote");if(q.classList.contains("on")&&!c.includes(q)&&!c.includes($("#ouvrir"))&&!c.includes($("footer")))q.classList.remove("on")});
 let glisse=false;const barre=$("#prog"),peint=v=>{barre.style.setProperty("--p",v/10+"%")};
-barre.addEventListener("input",()=>{glisse=true;peint(barre.value);if(isFinite(son.duration))$("#temps").textContent=mn(son.duration*barre.value/1000)+" / "+mn(son.duration)});
-barre.addEventListener("change",()=>{if(isFinite(son.duration))son.currentTime=Math.min(son.duration-1,son.duration*barre.value/1000);glisse=false});
+barre.addEventListener("input",()=>{glisse=true;peint(barre.value);const d=temps().d;if(d)$("#temps").textContent=mn(d*barre.value/1000)+" / "+mn(d)});
+barre.addEventListener("change",()=>{if(distant)ordre('va',{p:barre.value/1000});else if(isFinite(son.duration))son.currentTime=Math.min(son.duration-1,son.duration*barre.value/1000);glisse=false});
 if("mediaSession"in navigator)for(const[k,x]of[["play",()=>{joue=true;son.play();etat()}],["pause",()=>{joue=false;finFondu();son.pause();etat()}],["seekbackward",()=>saute(-10)],["seekforward",()=>saute(10)]])try{navigator.mediaSession.setActionHandler(k,x)}catch(e){}
-sur("timeupdate",()=>{surveille();bras();if(glisse)return;const d=son.duration;barre.value=d?son.currentTime/d*1000:0;peint(barre.value);$("#temps").textContent=d?mn(son.currentTime)+" / "+mn(d):""});
+sur("timeupdate",()=>{if(distant)return;surveille();montreTemps()});
+function montreTemps(){bras();if(glisse)return;const{c,d}=temps();barre.value=d?c/d*1000:0;peint(barre.value);$("#temps").textContent=d?mn(c)+" / "+mn(d):""}
 document.addEventListener("error",e=>{const i=e.target;if(i.tagName==="IMG"&&i.classList.contains("poch"))i.outerHTML=poch({a:i.dataset.a,t:i.dataset.t})},true);
 let mt;function dis(t){const m=$('#msg');m.textContent=t;m.classList.add('on');clearTimeout(mt);mt=setTimeout(()=>m.classList.remove('on'),2200)}
 function hasard(){const x=dj&&djChoix();if(x)return x;const a=A[Math.random()*A.length|0],i=Math.random()*a.s.length|0;return{a:a.id,i,r:ref(a,i),auto:1}}
@@ -351,12 +364,12 @@ function djChoix(){const pris=new Set(file.map(x=>x.r));if(cours)pris.add(cours.
   if(!f&&!deux.length){const d=dj.der[dj.der.length-1];f=tire(un.filter(x=>!x.k||x.k!==d),false)||tire(un,false)}
   if(!f){for(const x of [...un,...deux])soiree.vus.delete(x.c);f=tire(un,false)||tire(deux,false)} // tout est passe : on recommence
   if(!f)return null;dj.tour++;return{a:f.a.id,i:f.i,r:ref(f.a,f.i),auto:1}}
-function djLance(g){const listes=djListe(g);if(!listes[0].length)return dis('Aucun titre ne correspond');
+function djLance(g){if(distant)return ordre('dj',{g},'C\'est parti !');const listes=djListe(g);if(!listes[0].length)return dis('Aucun titre ne correspond');
   dj={...g,listes,nom:djNom(g),der:[],tour:0};pret=null;vuGrand='';
   if(file.length&&cours){etat();dessine(1);return dis('Le DJ prend la suite de la file')}
   if(cours&&joue){finFondu();essais=0;prepare(1);etat();dessine(1);dis('C\'est parti ! Le mix arrive')}else{suivant();dessine(1);dis('C\'est parti !')}}
-function djStop(){dj=null;if(pret&&!fondu)libere(autre());pret=null;vuGrand='';etat();dessine(1);dis('DJ arrêté, le titre en cours continue')}
-function djNon(){const f=cours&&fiches.get(cours.r);if(f){soiree.non.add(f.c);djGarde()}suivant();dis('Compris, plus celui-là ce soir')}
+function djStop(){if(distant)return ordre('djstop');dj=null;if(pret&&!fondu)libere(autre());pret=null;vuGrand='';etat();dessine(1);dis('DJ arrêté, le titre en cours continue')}
+function djNon(){if(distant)return ordre('djnon');const f=cours&&fiches.get(cours.r);if(f){soiree.non.add(f.c);djGarde()}suivant();dis('Compris, plus celui-là ce soir')}
 function finFondu(){if(!fondu)return;clearInterval(fondu.t);const x=fondu.x;fondu=null;libere(x);son.volume=1}
 // Charge le titre suivant dans l'autre lecteur ; "vite" : l'enchaine des qu'il est pret
 function prepare(vite){if(pret||fondu||!dj||essais>=8)return;const x=file[0]||djChoix();if(!x)return;essais++;pret={x,ok:false,vite};const a=A[x.a],o=autre();o.preload='auto';o.src=url(a,a.f[x.i]);o.load()}
@@ -382,11 +395,11 @@ function vueDJ(){const n=djListe(reg),tot=n[0].length+n[1].length,puce=(k,v,t,on
   <div class="lance"><button class="plein" data-dj="lance"${tot?'':' disabled'}>${dj?'Changer de mix':'Lancer le mix'}</button><span style="color:var(--doux)">${tot?tot.toLocaleString('fr-FR')+' titres possibles':'Aucun titre ne correspond, élargis le choix'}</span></div>`}
 const djVedettes=melange(artistes.map(x=>[x[0],x[1].reduce((n,a)=>n+a.s.length,0)]).sort((x,y)=>y[1]-x[1]).slice(0,40)).slice(0,10).map(x=>x[0]);
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.an;if(!k)return;const v=+e.target.value;if(!v)reg.de=reg.a=0;else if(k==='de'){reg.de=v;if(!reg.a||reg.a<v)reg.a=Math.max(v,djAnnees[djAnnees.length-1])}else{reg.a=v;if(!reg.de||reg.de>v)reg.de=djAnnees[0]}if(reg.de>reg.a)reg.a=reg.de;dessine(1)});
-const LISTES=['album','recherche','favoris'],passes=[];function suivant(){if(!A.length)return;if(cours){passes.push(cours);if(passes.length>50)passes.shift()}cours=file.shift()||hasard();joue=true;jouer();etat();if(LISTES.includes(vue.v))dessine(1)}
+const LISTES=['album','recherche','favoris'],passes=[];function suivant(){if(distant)return ordre('suivant');if(!A.length)return;if(cours){passes.push(cours);if(passes.length>50)passes.shift()}cours=file.shift()||hasard();joue=true;jouer();etat();if(LISTES.includes(vue.v))dessine(1)}
 // Ajoute plusieurs titres d'un coup, sans ceux qui sont deja dans la file
-function ajouteListe(l){const vus=new Set(file.map(x=>x.r));if(cours)vus.add(cours.r);let n=0;for(const [a,i] of l){const r=ref(a,i);if(!vus.has(r)){vus.add(r);file.push({a:a.id,i,r});n++}}
+function ajouteListe(l){if(distant)return ordre('ajoute',{l:l.slice(0,3000).map(([a,i])=>cleT(a,i))},l.length>1?'Envoyé au jukebox : '+l.length+' titres':'Envoyé au jukebox');const vus=new Set(file.map(x=>x.r));if(cours)vus.add(cours.r);let n=0;for(const [a,i] of l){const r=ref(a,i);if(!vus.has(r)){vus.add(r);file.push({a:a.id,i,r});n++}}
   if(!cours&&n)suivant();else{etat();dessine(1)}dis(n?`${n} titre${n>1?'s ajoutés':' ajouté'}`:'Ces titres sont déjà dans la file')}
-function ajoute(r){const [a,i]=r.split('-').map(Number);if(dans(r))return dis('Ce titre est déjà dans la file');
+function ajoute(r){const [a,i]=r.split('-').map(Number);if(dans(r))return dis('Ce titre est déjà dans la file');if(distant)return ajouteListe([[A[a],i]]);
 
   file.push({a,i,r});if(!cours){suivant();dis('C\'est parti !')}else{etat();dessine(1);dis(file.length===1?'Ajouté, c\'est le prochain':`Ajouté, ${file.length}e dans la file`)}}
 function va(n){piles.push({...vue,h:$('#vue').scrollTop});vue=n;dessine()}
@@ -409,20 +422,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if('suite'in d){vue.n=(vue.n||(vue.v==='album'?150:60))+120;dessine(1)}
   else if('retour'in d){vue=piles.pop()||{v:'accueil'};dessine();$('#vue').scrollTop=vue.h||0}
   else if(d.tout){const a=A[d.tout];ajouteListe(a.s.map((_,i)=>[a,i]))}
-  else if(d.ote){file.splice(+d.ote,1);etat();dessine(1);dis("Titre retiré de la file")}
-  else if(d.monte){file.unshift(...file.splice(+d.monte,1));etat()}
+  else if(d.ote){if(distant){const x=file[+d.ote];return ordre('ote',{k:cleT(A[x.a],x.i)})}file.splice(+d.ote,1);etat();dessine(1);dis("Titre retiré de la file")}
+  else if(d.monte){if(distant){const x=file[+d.monte];return ordre('monte',{k:cleT(A[x.a],x.i)})}file.unshift(...file.splice(+d.monte,1));etat()}
   else if(b.id==='encours')$('#grand').hidden?ouvreGrand():fermeGrand();
   else if(b.id==='reduire')fermeGrand();else if(d.forme)choisitForme(d.forme);
   else if(d.voir){fermeGrand();if(vue.v!=='album'||vue.id!==+d.voir)va({v:'album',id:+d.voir})}
   else if(b.id==='ouvrir')$('#cote').classList.toggle('on');
   else if(b.id==='fermer')$('#cote').classList.remove('on');
-  else if(b.id==='vider'){if(Date.now()-aVider<4000){aVider=0;file=[];etat();dessine(1);dis('File vidée')}else{aVider=Date.now();dis('Touche encore « Vider » pour effacer toute la file')}}
+  else if(b.id==='vider'){if(Date.now()-aVider<4000){aVider=0;vide()}else{aVider=Date.now();dis('Touche encore « Vider » pour effacer toute la file')}}
   else if(b.id==='suivant')suivant();
   else if(b.id==='plein')document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>dis('Plein écran refusé par le navigateur'));
   else if(b.id==='recule')saute(-10);
   else if(b.id==='avance')saute(10);
   else if(b.id==='precedent')precedent();
-  else if(b.id==='lecture'){if(!cours)suivant();else{joue=!joue;if(!joue)finFondu();joue?son.play().catch(()=>{}):son.pause();etat()}}});
+  else if(b.id==='lecture'){if(!cours)suivant();else met(!joue)}});
 let rt;$('#q').addEventListener('input',e=>{clearTimeout(rt);rt=setTimeout(()=>{const q=e.target.value.trim();if(q.length>1){vue={v:'recherche',q};piles=[]}else vue={v:'accueil'};dessine()},180)});
 
 const eveil=()=>{if("wakeLock"in navigator&&document.visibilityState==="visible")navigator.wakeLock.request("screen").catch(()=>{})};document.addEventListener("visibilitychange",eveil);eveil();
@@ -442,7 +455,61 @@ async function suivi(){clearTimeout(minuteur);try{const r=await fetch('etat.json
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
   if('recharge'in b.dataset)location.reload();
   else if('actualise'in b.dataset){try{await fetch('actualiser',{method:'POST',headers:{'X-Jukebox':'1'}})}catch(e){}suivi()}});
+// ---------- Telecommande : un appareil est le jukebox, les autres peuvent le commander par le serveur du NAS ----------
+const RELAIS='tele', CLEROLE='jukebox-role', CLEMOI='jukebox-appareil', CLETELE='jukebox-telecommande';
+const MOI=(()=>{let x='';try{x=localStorage.getItem(CLEMOI)||''}catch(e){}if(!/^[a-z0-9]{6,40}$/.test(x)){x=Math.random().toString(36).slice(2,12).padEnd(8,'0')+Date.now().toString(36);try{localStorage.setItem(CLEMOI,x)}catch(e){}}return x})();
+let dispo=false, la=false, lien=false, flux=null, relance=0, garde=null, vuMiroir='', aPrendre=0, tPublie=0, chaine=Promise.resolve();
+const memorise=(z,k,v)=>{try{v?z.setItem(k,v):z.removeItem(k)}catch(e){}}, titreDe=k=>{const x=parCle.get(k);return x&&x.length===2?x:null};
+async function poste(chemin,objet){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{return(await fetch(RELAIS+chemin,{method:'POST',headers:{'X-Jukebox':'1'},body:JSON.stringify(objet),signal:c.signal})).status}catch(e){return 0}finally{clearTimeout(t)}}
+// Cote telephone : les ordres partent l'un apres l'autre, dans l'ordre ou on les donne
+function ordre(c,x,m){chaine=chaine.then(async()=>{const r=await poste('/ordre',{c,...x});if(r!==200)dis(r===409?'Le jukebox n\'est pas ouvert dans le salon':'Le jukebox ne répond pas');else if(m)dis(m)})}
+function miroir(s){if(!distant)return;const l=(Array.isArray(s.f)?s.f:[]).map(titreDe).filter(Boolean),c=titreDe(s.c),v=JSON.stringify([s.f,s.n,s.c]),change=v!==vuMiroir,en=([a,i])=>({a:a.id,i,r:ref(a,i)});
+  distant={n:+s.n||0,p:+s.p||0,d:+s.d||0,t:performance.now()-(s.j?(+s.age||0)*1000:0)};joue=!!s.j&&la;vuMiroir=v;
+  if(change){file=l.map(en);cours=c?en(c):null}
+  if((dj?dj.nom:'')!==(s.dj||'')){dj=s.dj?{nom:String(s.dj)}:null;vuGrand='';if(vue.v==='dj'||vue.v==='accueil')dessine(1)}
+  etat();montreTemps();if(change&&LISTES.includes(vue.v))dessine(1);if(s.m)dis('Touche une fois l\'écran du jukebox pour autoriser le son')}
+// Cote jukebox : dit ce qu'il joue, et obeit
+function publie(){clearTimeout(tPublie);tPublie=setTimeout(()=>{const c=x=>cleT(A[x.a],x.i),s={f:file.slice(0,100).map(c),n:file.length,c:cours?c(cours):'',j:joue,p:son.currentTime,d:son.duration,dj:dj?dj.nom:'',m:bloque};bloque=false;chaine=chaine.then(()=>poste('/etat?id='+MOI,s))},120)}
+function obeit(o){const ou=()=>file.findIndex(x=>cleT(A[x.a],x.i)===o.k);let i;
+  if(o.c==='lecture')cours?met(!!o.j):suivant();
+  else if(o.c==='suivant')suivant();
+  else if(o.c==='precedent')precedent();
+  else if(o.c==='saute')saute(o.s<0?-10:10);
+  else if(o.c==='va'){if(o.p>=0&&o.p<=1&&isFinite(son.duration))son.currentTime=Math.min(son.duration-1,son.duration*o.p)}
+  else if(o.c==='ajoute'){const l=(Array.isArray(o.l)?o.l:[]).map(titreDe).filter(Boolean);if(l.length)ajouteListe(l)}
+  else if(o.c==='ote'){if((i=ou())>=0){file.splice(i,1);etat();dessine(1)}}
+  else if(o.c==='monte'){if((i=ou())>0){file.unshift(...file.splice(i,1));etat()}}
+  else if(o.c==='vide')vide();
+  else if(o.c==='dj'&&o.g)djLance({st:djStyles.map(x=>x[0]).filter(s=>(o.g.st||[]).includes(s)),de:+o.g.de||0,a:+o.g.a||0,ar:String(o.g.ar||'')});
+  else if(o.c==='djnon'){if(dj)djNon()}
+  else if(o.c==='djstop'){if(dj)djStop()}}
+function raccroche(){clearTimeout(relance);if(flux)flux.close();flux=null;lien=false}
+function ecoute(role){raccroche();const f=flux=new EventSource(`${RELAIS}/ecoute?role=${role}&id=${MOI}`),lit=(n,g)=>f.addEventListener(n,e=>{if(f!==flux)return;let x;try{x=JSON.parse(e.data)}catch(_){return}g(x)});
+  f.onopen=()=>{if(f!==flux)return;lien=dispo=true;peintOu();if(roleJ)publie();else etat()};
+  f.onerror=()=>{if(f!==flux)return;lien=false;if(distant){joue=false;la=false;etat()}peintOu();if(f.readyState===2){clearTimeout(relance);relance=setTimeout(()=>{if(f===flux)ecoute(role)},4000)}};
+  lit('presence',x=>{la=!!x.la;if(distant){if(!la)joue=false;etat()}peintOu()});
+  lit('etat',miroir);lit('ordre',x=>{if(roleJ)obeit(x)});
+  lit('remplace',x=>{roleJ=false;raccroche();if(x.id!==MOI){memorise(localStorage,CLEROLE,'');dis('Un autre appareil est devenu le jukebox')}peintOu()})}
+function commande(){if(distant||roleJ)return;finFondu();if(pret)libere(autre());pret=null;son.pause();garde={file,cours,dj};distant={n:0,p:0,d:0,t:0};file=[];cours=dj=null;joue=false;vuMiroir='';fermeGrand();memorise(sessionStorage,CLETELE,'1');ecoute('telecommande');etat();dessine(1);montreTemps()}
+function reprend(){if(!distant)return;distant=null;raccroche();memorise(sessionStorage,CLETELE,'');({file,cours,dj}=garde);joue=false;vuGrand='';fermeGrand();etat();dessine(1);montreTemps();demande()}
+async function devient(){if(la&&Date.now()-aPrendre>5000){aPrendre=Date.now();return dis('Un jukebox est déjà ouvert. Touche encore pour prendre sa place')}aPrendre=0;
+  if(await poste('/prends?id='+MOI,{})!==200)return dis('Le NAS ne répond pas');reprend();roleJ=true;memorise(localStorage,CLEROLE,'1');ecoute('jukebox');peintOu();dis('Cet appareil est maintenant le jukebox')}
+function peintOu(){const b=$('#ou'),p=$('#oupan');b.hidden=!dispo&&!distant&&!roleJ;b.setAttribute('aria-pressed',!!distant||roleJ);if(b.hidden)p.hidden=true;
+  p.innerHTML=roleJ?`<h2>Cet appareil est le jukebox</h2><p>${lien?'Pour le commander, ouvre cette adresse sur un téléphone de la maison, puis touche le même bouton qu\'ici :':'Le NAS ne répond pas, les téléphones ne peuvent pas le commander pour l\'instant.'}</p>${lien?`<p class="adr">${esc(location.host+location.pathname)}</p>`:''}<button class="contour" data-ou="fin">Ne plus être le jukebox</button>`
+    :`<h2>Où jouer la musique ?</h2><button class="lieu" data-ou="ici" aria-pressed="${!distant}"><b>Sur cet appareil</b></button><button class="lieu" data-ou="la" aria-pressed="${!!distant}"><b>Sur le jukebox du salon</b><small>${la?'Cet appareil sert de télécommande':'Il n\'est pas ouvert pour l\'instant'}</small></button><button class="lien" data-ou="etre">Faire de cet appareil le jukebox</button>`}
+async function demande(){if(flux)return;try{const r=await fetch(RELAIS+'/ici',{cache:'no-store'});la=(await r.json()).jukebox;dispo=r.ok}catch(e){dispo=la=false}if(!flux)peintOu()}
+$('#ou').addEventListener('click',()=>{const p=$('#oupan');p.hidden=!p.hidden;if(!p.hidden)demande()});
+document.addEventListener('click',e=>{const c=e.composedPath(),p=$('#oupan');if(!c.includes(p)){if(!c.includes($('#ou')))p.hidden=true;return}
+  const b=e.target.closest('[data-ou]');if(!b)return;const o=b.dataset.ou;if(o==='etre')return devient();p.hidden=true;
+  if(o==='la')commande();else if(o==='ici')reprend();else{roleJ=false;memorise(localStorage,CLEROLE,'');raccroche();peintOu();demande()}});
+for(const t of ['seeked','durationchange','playing'])sur(t,()=>{if(roleJ)publie()});
+setInterval(()=>{if(distant)montreTemps()},500);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')demande()});
+addEventListener('pagehide',()=>{if(flux)raccroche()});
+addEventListener('pageshow',e=>{if(e.persisted&&(roleJ||distant))ecoute(roleJ?'jukebox':'telecommande')});
 dessine();etat();suivi();
+try{roleJ=localStorage.getItem(CLEROLE)==='1'}catch(e){}
+if(roleJ){ecoute('jukebox');peintOu()}else{let t='';try{t=sessionStorage.getItem(CLETELE)}catch(e){}t?commande():demande()}
 </script>
 </body>
 </html>
