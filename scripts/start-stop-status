@@ -1,0 +1,46 @@
+#!/bin/sh
+PID="$SYNOPKG_PKGVAR/serveur.pid"
+LOG="$SYNOPKG_PKGVAR/serveur.log"
+
+actif() {
+    [ -s "$PID" ] && n=$(cat "$PID") && kill -0 "$n" 2>/dev/null && grep -q serveur.py "/proc/$n/cmdline" 2>/dev/null
+}
+
+case "$1" in
+start)
+    actif && exit 0
+    export JUKEBOX_DONNEES="$SYNOPKG_PKGVAR" SYNOPKG_PKGNAME PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1 PYTHONUTF8=1
+    nohup python3 "$SYNOPKG_PKGDEST/app/serveur.py" > "$LOG" 2>&1 < /dev/null &
+    echo $! > "$PID"
+    for i in 1 2 3 4 5 6 7 8 9 10; do
+        sleep 1
+        grep -q "Jukebox ouvert" "$LOG" && exit 0
+        actif || break
+    done
+    echo "Le jukebox n'a pas pu démarrer : $(tail -n 1 "$LOG")" > "$SYNOPKG_TEMP_LOGFILE"
+    exit 1
+    ;;
+stop)
+    if actif; then
+        n=$(cat "$PID")
+        kill "$n"
+        for i in 1 2 3 4 5 6 7 8 9 10; do
+            kill -0 "$n" 2>/dev/null || break
+            sleep 1
+        done
+        kill -9 "$n" 2>/dev/null
+    fi
+    rm -f "$PID"
+    exit 0
+    ;;
+status)
+    actif && exit 0
+    [ -f "$PID" ] && exit 1
+    exit 3
+    ;;
+log)
+    echo "$LOG"
+    exit 0
+    ;;
+esac
+exit 0

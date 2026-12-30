@@ -1,0 +1,6 @@
+#!/bin/sh
+if ! python3 -c 'import sys; sys.exit(sys.version_info < (3, 7))' 2>/dev/null; then
+    echo "Python 3 est introuvable ou trop ancien sur ce NAS. Mets DSM à jour, puis réessaie." > "$SYNOPKG_TEMP_LOGFILE"
+    exit 1
+fi
+exit 0
