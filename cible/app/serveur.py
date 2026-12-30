@@ -5,6 +5,7 @@
 - Repond seulement aux appareils du reseau local ou d'un VPN : une adresse venant d'Internet est refusee.
 - Ne modifie jamais la musique : le paquet n'a qu'un droit de lecture sur le dossier partage.
 - Relit la musique au demarrage, chaque nuit a 4 h, et quand on touche "Actualiser".
+- Si c'est choisi a l'installation, cherche ensuite sur Deezer les pochettes manquantes.
 """
 import glob
 import gzip
@@ -106,10 +107,28 @@ def actualise():
     Etat.encours = False
 
 
+def cherche_pochettes():
+    """Complete les pochettes dans un programme separe, arrete des qu'une nouvelle lecture est demandee."""
+    try:
+        with open(REGLAGES, encoding='utf-8') as f:
+            if json.load(f).get('pochettes_en_ligne') is not True:
+                return
+        p = subprocess.Popen([sys.executable, os.path.join(APP, 'pochettes_web.py')], preexec_fn=lambda: os.nice(10))
+        while p.poll() is None:
+            if reveil.wait(1):
+                p.terminate()
+                p.wait()
+        charge()
+    except Exception as e:
+        print('ERREUR de recherche des pochettes :', e, flush=True)
+
+
 def rythme():
     while True:
         reveil.clear()
         actualise()
+        if not Etat.erreur:
+            cherche_pochettes()
         t = time.localtime()
         suite = time.mktime((t.tm_year, t.tm_mon, t.tm_mday + (t.tm_hour >= HEURE), HEURE, 0, 0, 0, 0, -1))
         reveil.wait(max(60, suite - time.time()))
@@ -190,6 +209,8 @@ class Reponse(http.server.BaseHTTPRequestHandler):
             if 'gzip' in self.headers.get('Accept-Encoding', ''):
                 return self.simple(200, Etat.liste_gz, TYPES['.js'], Content_Encoding='gzip', **plus)
             return self.simple(200, Etat.liste, TYPES['.js'], **plus)
+        if re.match(r'pochettes/d\d+\.jpg\Z', nom):
+            return self.fichier(os.path.join(DONNEES, nom))
         if nom not in FIXES:
             return self.simple(404, b'404')
         with open(os.path.join(PAGE, FIXES[nom]), 'rb') as f:

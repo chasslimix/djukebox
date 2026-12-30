@@ -24,7 +24,7 @@ ISOLES = 'Titres isolés'
 SEUIL = 0.5  # en dessous de cette part des titres connus, on ne remplace pas la liste
 RUBRIQUES = {'01': 'albums', '02': 'compilations', '03': 'mixtapes', '04': 'titres_par_style', '05': 'instrumentaux', '06': 'mes_mixes'}
 DEFAUT = {'musique': '', 'albums': '', 'compilations': 'Compilations', 'mixtapes': '', 'titres_par_style': '', 'instrumentaux': '',
-          'mes_mixes': '', 'a_ranger': 'A ranger', 'ignorer': [], 'deplacer_les_albums': False}
+          'mes_mixes': '', 'a_ranger': 'A ranger', 'ignorer': [], 'deplacer_les_albums': False, 'pochettes_en_ligne': False}
 # Noms de dossiers reconnus sans reglage, sans tenir compte des chiffres du debut, des accents ni des majuscules
 CONNUS = {'albums': r'albums?|artistes?|artists?', 'compilations': r'compilations?|compil(?:e?s)?|various artists?',
           'mixtapes': r'mixtapes?(?: et djs?)?', 'titres_par_style': r'titres (?:djs?|par style)', 'instrumentaux': r'instrumenta(?:ux|ls?)',
@@ -58,6 +58,8 @@ def reglages():
     r = dict(DEFAUT, **lus)
     if type(r['deplacer_les_albums']) is not bool:
         raise RuntimeError('"deplacer_les_albums" doit valoir true ou false, sans guillemets')
+    if type(r['pochettes_en_ligne']) is not bool:
+        raise RuntimeError('"pochettes_en_ligne" doit valoir true ou false, sans guillemets')
     if not isinstance(r['ignorer'], list) or not all(isinstance(x, str) for x in r['ignorer']):
         raise RuntimeError('"ignorer" doit etre une liste de noms de dossiers, par exemple ["Podcasts"]')
     noms_dossiers = [r[k] for k in list(RUBRIQUES.values()) + ['a_ranger']]
@@ -319,7 +321,7 @@ def pochette(racine, a, images, ancienne):
         if ancienne in images and images[ancienne] >= images[mieux]:
             return ancienne
         return mieux
-    if ancienne.startswith('/Jukebox/') and os.path.isfile(racine + ancienne):
+    if ancienne.startswith('/Jukebox/pochettes/') and os.path.isfile(os.path.join(ICI, ancienne[len('/Jukebox/'):])):
         return ancienne
     return ''
 
