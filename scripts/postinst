@@ -2,6 +2,17 @@
 # Garde les choix faits a l'installation. Lors d'une mise a jour, les reglages existants ne changent pas.
 if [ -f "$SYNOPKG_PKGVAR/reglages.json" ] && [ "$SYNOPKG_PKG_STATUS" = "UPGRADE" ]; then
     [ -n "$wizard_partage" ] && printf '%s' "$wizard_partage" > "$SYNOPKG_PKGVAR/partage.txt"
+    PYTHONUTF8=1 python3 - "$SYNOPKG_PKGVAR/reglages.json" <<'FIN'
+import json, os, sys
+choix = os.environ.get('wizard_pochettes')
+if choix is not None:
+    with open(sys.argv[1], encoding='utf-8') as f:
+        r = json.load(f)
+    r['pochettes_en_ligne'] = choix == 'true'
+    with open(sys.argv[1] + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(r, f, ensure_ascii=False, indent=2)
+    os.replace(sys.argv[1] + '.tmp', sys.argv[1])
+FIN
     exit 0
 fi
 PYTHONUTF8=1 python3 - "$SYNOPKG_PKGVAR" <<'FIN'
@@ -9,7 +20,8 @@ import json, os, sys
 v = lambda k, d='': os.environ.get(k, d).strip()
 d = sys.argv[1]
 r = {'musique': '', 'albums': v('wizard_albums'), 'compilations': v('wizard_compilations'),
-     'ignorer': [x.strip() for x in v('wizard_ignorer').split(',') if x.strip()]}
+     'ignorer': [x.strip() for x in v('wizard_ignorer').split(',') if x.strip()],
+     'pochettes_en_ligne': v('wizard_pochettes') == 'true'}
 with open(d + '/reglages.json', 'w', encoding='utf-8') as f:
     json.dump(r, f, ensure_ascii=False, indent=2)
 with open(d + '/partage.txt', 'w', encoding='utf-8') as f:
