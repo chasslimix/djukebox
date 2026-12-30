@@ -1,0 +1,34 @@
+[{
+  "step_title": "Ta musique",
+  "items": [{
+    "desc": "Le jukebox lit la musique d'un dossier partagé de ton NAS. Il n'a qu'un droit de lecture : il ne peut ni modifier, ni déplacer, ni effacer tes fichiers."
+  }, {
+    "type": "textfield",
+    "desc": "Nom du dossier partagé qui contient ta musique, écrit exactement comme dans File Station. S'il n'existe pas, DSM crée un dossier vide de ce nom.",
+    "subitems": [{
+      "key": "wizard_partage",
+      "desc": "Dossier partagé",
+      "defaultValue": "music",
+      "validator": {"allowBlank": false, "regex": {"expr": "/^[^<>:*\\/\\\\?\"|{}]+$/", "errorText": "Écris seulement le nom du dossier partagé, sans barre oblique."}}
+    }]
+  }, {
+    "desc": "<b>Important :</b> le jukebox n'a pas de mot de passe. Tous les appareils de ta maison pourront écouter cette musique. N'ouvre pas le port 8091 sur ta box."
+  }]
+}, {
+  "step_title": "Rangement de la musique",
+  "items": [{
+    "desc": "Le jukebox reconnaît tout seul les rangements Artiste / Album / Titres, ainsi que les dossiers nommés Albums, Compilations, « 01 - Albums », etc. Dans la plupart des cas, laisse ces cases vides et continue."
+  }, {
+    "type": "textfield",
+    "desc": "Remplis cette case seulement si tes artistes sont regroupés dans un dossier qui porte un autre nom. Les dossiers non reconnus ne seront alors plus affichés.",
+    "subitems": [{"key": "wizard_albums", "desc": "Dossier des albums", "defaultValue": ""}]
+  }, {
+    "type": "textfield",
+    "desc": "Dossier des compilations, s'il porte un autre nom.",
+    "subitems": [{"key": "wizard_compilations", "desc": "Dossier des compilations", "defaultValue": ""}]
+  }, {
+    "type": "textfield",
+    "desc": "Dossiers à ne pas afficher, séparés par des virgules. Par exemple : Podcasts, Livres audio",
+    "subitems": [{"key": "wizard_ignorer", "desc": "Dossiers à ignorer", "defaultValue": ""}]
+  }]
+}]

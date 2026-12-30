@@ -1,0 +1,17 @@
+[{
+  "step_title": "Ta musique",
+  "items": [{
+    "desc": "Le jukebox lit la musique d'un dossier partagé de ton NAS. Il n'a qu'un droit de lecture : il ne peut ni modifier, ni déplacer, ni effacer tes fichiers."
+  }, {
+    "type": "textfield",
+    "desc": "Nom du dossier partagé qui contient ta musique, écrit exactement comme dans File Station. S'il n'existe pas, DSM crée un dossier vide de ce nom.",
+    "subitems": [{
+      "key": "wizard_partage",
+      "desc": "Dossier partagé",
+      "defaultValue": "music",
+      "validator": {"allowBlank": false, "regex": {"expr": "/^[^<>:*\\/\\\\?\"|{}]+$/", "errorText": "Écris seulement le nom du dossier partagé, sans barre oblique."}}
+    }]
+  }, {
+    "desc": "<b>Important :</b> le jukebox n'a pas de mot de passe. Tous les appareils de ta maison pourront écouter cette musique. N'ouvre pas le port 8091 sur ta box."
+  }]
+}]
