@@ -166,6 +166,7 @@ main{grid-area:1/1}aside{grid-area:1/2}footer{grid-row:2;z-index:6}#msg{z-index:
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <link rel="stylesheet" href="pochette-vivante.css">
+<link rel="stylesheet" href="dj-ambiances.css">
 </head>
 <body>
 <main>
@@ -551,5 +552,6 @@ try{roleJ=localStorage.getItem(CLEROLE)==='1'}catch(e){}
 if(roleJ){ecoute('jukebox');peintOu()}else{let t='';try{t=sessionStorage.getItem(CLETELE)}catch(e){}t||/^\?tele/.test(location.search)?commande():demande()}
 </script>
 <script src="pochette-vivante.js"></script>
+<script src="dj-ambiances.js"></script>
 </body>
 </html>

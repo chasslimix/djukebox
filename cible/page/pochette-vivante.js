@@ -59,7 +59,7 @@ function barreAnnees(focus){
   function peint(){c.forEach((i,k)=>{i.value=v[k]});plein.style.left=pos(v[0])*100+'%';plein.style.right=100-pos(v[1])*100+'%';
     texte.textContent=v[0]===min&&v[1]===max?'Toutes les années':v[0]===v[1]?'Seulement '+v[0]:`De ${v[0]} à ${v[1]}`}
   function bouge(k,y){v[k]=k?Math.max(v[0],borne(y)):Math.min(v[1],borne(y));peint()}
-  function valide(k){if(v[0]===min&&v[1]===max)reg.de=reg.a=0;else[reg.de,reg.a]=v;dessine(1);barreAnnees(k)}
+  function valide(k){if(v[0]===min&&v[1]===max)reg.de=reg.a=0;else[reg.de,reg.a]=v;document.dispatchEvent(new Event('annees'));dessine(1);barreAnnees(k)}
   // Le doigt attrape le curseur le plus proche, meme en touchant la barre a cote
   let pris=null,depart=0;const annee=e=>{const r=barre.getBoundingClientRect();return Math.round(min+(e.clientX-r.left-16)/(r.width-32)*(max-min))};
   barre.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();barre.setPointerCapture(e.pointerId);const y=depart=annee(e),a=Math.abs(y-v[0]),b=Math.abs(y-v[1]);

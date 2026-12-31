@@ -32,7 +32,8 @@ REGLAGES = os.path.join(DONNEES, 'reglages.json')
 HEURE = 4
 FIXES = {'': 'index.html', 'index.html': 'index.html', 'styles.js': 'styles.js', 'manifest.json': 'manifest.json',
          'icone-192.png': 'icone-192.png', 'icone-512.png': 'icone-512.png',
-         'pochette-vivante.css': 'pochette-vivante.css', 'pochette-vivante.js': 'pochette-vivante.js', 'outfit.woff2': 'outfit.woff2'}
+         'pochette-vivante.css': 'pochette-vivante.css', 'pochette-vivante.js': 'pochette-vivante.js', 'outfit.woff2': 'outfit.woff2',
+         'dj-ambiances.css': 'dj-ambiances.css', 'dj-ambiances.js': 'dj-ambiances.js'}
 TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
          '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.mp4': 'audio/mp4',
          '.aac': 'audio/aac', '.flac': 'audio/flac', '.ogg': 'audio/ogg', '.opus': 'audio/ogg', '.wav': 'audio/wav'}
