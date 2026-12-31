@@ -14,16 +14,31 @@ Un jukebox pour écouter la musique de ton NAS Synology sur une tablette ou un t
 - **Classement :** par artiste, par année ou par date d'ajout, avec recherche et favoris.
 - **Rien à préparer :** le paquet lit tes dossiers et fait la liste tout seul.
 
-![Le DJ virtuel](captures/dj-virtuel.jpg)
+### Les invités choisissent la musique
+
+Ils scannent le QR code affiché sur la tablette, puis ajoutent leurs titres depuis leur téléphone.
+
+<p>
+  <img src="captures/invites.jpg" alt="Le QR code des invités sur la tablette" width="72%">
+  <img src="captures/telephone.jpg" alt="Un album ouvert sur le téléphone d'un invité" width="22.5%">
+</p>
+
+### Le DJ virtuel
+
+![Le choix du style et de l'époque pour le DJ virtuel](captures/dj-virtuel.jpg)
+
+### Le vinyle pendant la lecture
 
 ![Le vinyle pendant la lecture](captures/vinyle.jpg)
+
+*Les artistes, les albums et les pochettes de ces captures sont inventés.*
 
 ## Ce qu'il faut
 
 - Un NAS Synology avec DSM 7. Le paquet ne s'installe pas sur un PC.
 - De la musique en MP3, M4A, FLAC, OGG ou WAV dans un dossier partagé. Les fichiers WMA, AIFF et MPC ne sont pas affichés.
 
-Le jukebox reconnaît le rangement Artiste / Album / Titres et les dossiers nommés Albums, Compilations, « 01 - Albums », etc.
+Le jukebox reconnaît le rangement Artiste / Album / Titres et les dossiers nommés Albums, Compilations, « 01 - Albums », etc. Les tuiles « Envie de quoi ? » de l'accueil apparaissent si tu as un dossier **Titres par style**, avec un sous-dossier par style.
 
 ## Installer
 
@@ -37,7 +52,7 @@ Sur la tablette, ouvre `http://ADRESSE-DU-NAS:8091`, puis ajoute la page à l'é
 
 ## À savoir
 
-- **Télécommande :** sur la tablette, touche le bouton en forme d'écran, en bas à droite, puis **Faire de cet appareil le jukebox**. Sur un téléphone, touche le même bouton, puis **Sur le jukebox du salon**. Le jukebox doit rester ouvert sur la tablette. Un téléphone ne peut plus prendre la place de la tablette.
+- **Télécommande :** sur la tablette, touche le bouton en forme d'écran, en bas à droite, puis **Faire de cet appareil le jukebox**. Sur un téléphone, touche le même bouton, puis **Sur le jukebox du salon**. Le jukebox doit rester ouvert sur la tablette. Un téléphone ne peut pas prendre la place de la tablette.
 - **Invités :** une fois la tablette devenue le jukebox, la carte **QR code** apparaît sur son accueil. Un invité connecté au Wi-Fi la touche, scanne le code, et peut ajouter des titres un par un ou retirer les siens. Il ne peut pas mettre en pause, passer un titre ni vider la file. C'est une protection contre les fausses manœuvres, pas un verrou : l'adresse sans `?tele` donne toutes les commandes.
 - **Volume :** le haut-parleur, en bas à droite de la tablette ou dans la télécommande, règle le son du jukebox. Le volume de la tablette elle-même reste le maximum.
 - **Il n'y a pas de mot de passe.** Tous les appareils de la maison peuvent écouter la musique et commander le jukebox. N'ouvre pas le port 8091 sur ta box. Pour l'extérieur, utilise un VPN comme Tailscale.
@@ -47,7 +62,7 @@ Sur la tablette, ouvre `http://ADRESSE-DU-NAS:8091`, puis ajoute la page à l'é
 - Pour changer de dossier de musique, désinstalle le paquet puis réinstalle-le. Ta musique n'est pas touchée.
 - Si le pare-feu de DSM est actif, autorise « DJukebox » pour ton réseau local.
 
-Le jukebox a été essayé seulement sur un DS218 avec DSM 7.4.1. Le QR code des invités et le volume sont nouveaux dans la version 1.4.0. Si quelque chose ne marche pas chez toi, ouvre une [issue](../../issues) avec ton modèle de NAS, ta version de DSM et le message affiché.
+Le jukebox a été essayé seulement sur un DS218 avec DSM 7.4.1. L'installation par le Centre de paquets a été essayée pour la dernière fois avec la version 1.1.0. Si quelque chose ne marche pas chez toi, ouvre une [issue](../../issues) avec ton modèle de NAS, ta version de DSM et le message affiché.
 
 ## Pour les curieux
 
