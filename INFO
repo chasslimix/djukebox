@@ -1,5 +1,5 @@
 package="jukeboxsalon"
-version="1.4.1-0007"
+version="1.5.0-0008"
 os_min_ver="7.0-40000"
 arch="noarch"
 maintainer="Alex"

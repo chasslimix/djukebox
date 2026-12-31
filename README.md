@@ -4,13 +4,15 @@
 
 Un jukebox pour écouter la musique de ton NAS Synology sur une tablette ou un téléphone. La tablette reste dans le salon et les invités choisissent les titres suivants.
 
+[![Présentation animée de la version 1.5](captures/presentation.webp)](../../releases/latest)
+
 ![L'accueil du jukebox sur une tablette](captures/accueil.jpg)
 
 - **File d'attente :** chacun ajoute, déplace ou retire des titres.
 - **Télécommande :** les téléphones commandent la tablette, avec la même file d'attente pour tout le monde et le réglage du volume.
 - **Invités :** ils scannent un QR code sur la tablette et ajoutent leurs titres, sans pouvoir couper la musique.
-- **DJ virtuel :** il enchaîne les morceaux en fondu selon un style, une époque ou un artiste. Les titres demandés passent en premier.
-- **Disque qui tourne :** la lecture en grand montre un vinyle avec son bras, ou un CD, décorés avec la pochette de l'album.
+- **DJ virtuel :** tu choisis une ambiance et il enchaîne les morceaux en fondu. Tu vois le titre suivant et tu peux en demander un autre. Les titres demandés par les invités passent en premier.
+- **Pochette vivante :** le fond et les couleurs suivent la pochette du morceau. En lecture, un vinyle sort de sa pochette ; tu peux préférer un CD ou la pochette seule.
 - **Classement :** par artiste, par année ou par date d'ajout, avec recherche et favoris.
 - **Rien à préparer :** le paquet lit tes dossiers et fait la liste tout seul.
 
@@ -25,13 +27,22 @@ Ils scannent le QR code affiché sur la tablette, puis ajoutent leurs titres dep
 
 ### Le DJ virtuel
 
-![Le choix du style et de l'époque pour le DJ virtuel](captures/dj-virtuel.jpg)
+Touche une ambiance pour lancer la musique. Tu peux modifier celles qui sont proposées ou créer les tiennes, avec les styles et les années que tu veux.
+
+![Les ambiances du DJ virtuel](captures/ambiances.jpg)
+
+Le DJ a ensuite deux platines : le morceau en cours à gauche, le suivant à droite. Glisse le curseur du bas vers la droite, ou touche **Enchaîner**, pour passer au suivant en fondu. Les mêmes commandes sont sur le téléphone.
+
+<p>
+  <img src="captures/dj-virtuel.jpg" alt="Les deux platines du DJ virtuel sur la tablette" width="72%">
+  <img src="captures/telephone-cabine.jpg" alt="Les deux platines du DJ virtuel sur un téléphone" width="22.5%">
+</p>
 
 ### Le vinyle pendant la lecture
 
 ![Le vinyle pendant la lecture](captures/vinyle.jpg)
 
-*Les artistes, les albums et les pochettes de ces captures sont inventés.*
+*Les artistes, les albums et les pochettes de ces images sont inventés.*
 
 ## Ce qu'il faut
 
@@ -59,6 +70,7 @@ Sur la tablette, ouvre `http://ADRESSE-DU-NAS:8091`, puis ajoute la page à l'é
 - Le jukebox ne demande qu'un droit de lecture : il ne modifie, ne déplace et n'efface aucun morceau.
 - La musique est relue chaque nuit à 4 h. Pour ne pas attendre, touche **Actualiser la musique**, en bas de l'accueil.
 - **Pochettes :** par défaut, le jukebox n'affiche que les images rangées avec les albums. À l'installation, tu peux lui demander de chercher celles qui manquent sur Deezer, chaque nuit. Il envoie alors le nom de l'artiste et de l'album. Les images sont gardées dans le dossier du paquet, pas dans ta musique. Les albums rares ou mal nommés resteront sans pochette.
+- **Après une mise à jour :** recharge la page sur la tablette, puis sur les téléphones.
 - Pour changer de dossier de musique, désinstalle le paquet puis réinstalle-le. Ta musique n'est pas touchée.
 - Si le pare-feu de DSM est actif, autorise « DJukebox » pour ton réseau local.
 
@@ -80,4 +92,4 @@ Python 3 et une page HTML, sans aucune dépendance à installer.
 
 `python3 fabrique.py` fabrique le fichier `.spk`.
 
-Licence [MIT](LICENSE).
+Licence [MIT](LICENSE). La police Outfit est sous licence [SIL OFL 1.1](cible/page/OFL-Outfit.txt).
