@@ -55,7 +55,7 @@ const ancienObeit=obeit;obeit=function(o){
   else if(o.c==='dj'&&o.g&&o.g.nom)djLance({...propreG(o.g),nom:String(o.g.nom)});
   else ancienObeit(o)};
 const ancienMiroir=miroir;miroir=function(s){if(!distant)return;const x=s.x||{},t=titreDe(x.na),v=JSON.stringify([loin.g,loin.amb]);
-  loin={na:t?{a:t[0].id,i:t[1],r:ref(t[0],t[1])}:null,f:!!x.f,g:x.g?propreG(x.g):null,amb:propres(x.amb)};
+  loin={ok:!!s.x,na:t?{a:t[0].id,i:t[1],r:ref(t[0],t[1])}:null,f:!!x.f,g:x.g?propreG(x.g):null,amb:propres(x.amb)};
   ancienMiroir(s);if(vue.v==='dj'&&!vue.m&&v!==JSON.stringify([loin.g,loin.amb]))dessine(1)};
 
 // ---------- Affichage ----------
@@ -79,6 +79,7 @@ function vueCabine(){const g=reglage();if(g)reg={...g,st:[...g.st]};
   <div class="cab"><div class="pl"><div class="rond" id="platA"></div><small>En ce moment</small><b id="nomA"></b><small id="artA"></small><button class="contour" data-dj="non">Pas celui-là</button></div>
   <div class="mil"><strong id="decompte" role="timer"></strong><small id="decomptetxt"></small><button class="plein" data-amb="enchaine">Enchaîner</button></div>
   <div class="pl suiv"><div class="rond" id="platB"></div><small id="titreB">Ensuite</small><b id="nomB"></b><small id="artB"></small><button class="contour" id="autreB" data-amb="autre">Un autre</button></div>
+  <p id="cabavis" hidden>Pour voir le titre suivant et utiliser ces boutons, recharge la page sur la tablette du salon.</p>
   ${champ({id:'fondeur',type:'range',min:0,max:100,value:0,'aria-label':'Glisser vers la droite pour enchaîner'})}</div>
   ${!g?'':g.ar?'':`<div class="duo"><div><h2>Style</h2><div class="tris"><button data-cst="" aria-pressed="${!g.st.length}">Tous</button>${noms.map(s=>`<button data-cst="${esc(s)}" aria-pressed="${g.st.includes(s)}">${esc(s)}</button>`).join('')}</div></div><div><h2>Époque</h2><div class="periode"></div></div></div>`}`}
 vueDJ=function(){return vue.m==='reg'?vueReglage():vue.m==='amb'||vue.m==='modif'||!dj?vueAmbiances():vueCabine()};
@@ -91,6 +92,8 @@ function peintCabine(neuf){const z=$('#platA');if(!z)return;if(neuf)vuA=vuB='';
     if(cours){const d=vinyle(A[cours.a]);z.append(d);if(!calme.matches){tourne=d.firstChild.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:1800,iterations:Infinity});tourne.pause()}
       if(glisse)z.animate([{transform:`translateX(${$('#platB').getBoundingClientRect().left-z.getBoundingClientRect().left}px)`,opacity:.6},{transform:'none',opacity:1}],{duration:800,easing:'cubic-bezier(.6,0,.25,1)'})}}
   if(kb!==vuB){vuB=kb;$('#platB').replaceChildren(...(x?[vinyle(A[x.a])]:[]));$('#nomB').textContent=x?A[x.a].s[x.i]:'Le DJ cherche…';$('#artB').textContent=x?A[x.a].a||A[x.a].t:''}
+  // La tablette n'a pas encore cette page : elle n'annonce pas le titre suivant et ignore les nouveaux boutons
+  const ancienne=!!distant&&la&&loin.ok===false;$('#cabavis').hidden=!ancienne;$('.mil .plein').style.visibility=ancienne?'hidden':'';$('#fondeur').hidden=ancienne;
   const demande=distant?!!loin.f:!!file[0];$('#titreB').textContent=demande?'Ensuite, dans la file':'Ensuite';$('#autreB').style.visibility=demande||!x?'hidden':'';
   if(tourne)joue?tourne.play():tourne.pause();decompte()}
 function decompte(){const z=$('#decompte');if(!z)return;const {d,c}=temps(),r=isFinite(d)&&d?Math.max(0,d-c-FONDU):NaN,f=$('#fondeur');
