@@ -1,4 +1,6 @@
-# Jukebox du salon
+# DJukebox
+
+**Le jukebox du salon pour NAS Synology.** Le projet s'appelait « Jukebox du salon » jusqu'à la version 1.4.0.
 
 Un jukebox pour écouter la musique de ton NAS Synology sur une tablette ou un téléphone. La tablette reste dans le salon et les invités choisissent les titres suivants.
 
@@ -29,7 +31,7 @@ Le jukebox reconnaît le rangement Artiste / Album / Titres et les dossiers nomm
 2. Dans DSM, ouvre **Centre de paquets**, puis **Installation manuelle**, et choisis ce fichier.
 3. DSM prévient que l'éditeur n'est pas vérifié par Synology. C'est normal pour un paquet distribué hors de son catalogue. Le code est ici si tu veux le lire avant de continuer.
 4. Indique le nom de ton dossier de musique, puis valide.
-5. Ouvre **Jukebox du salon** dans le menu de DSM. La première lecture prend quelques minutes : environ 4 minutes pour 22 000 titres sur un DS218.
+5. Ouvre **DJukebox** dans le menu de DSM. La première lecture prend quelques minutes : environ 4 minutes pour 22 000 titres sur un DS218.
 
 Sur la tablette, ouvre `http://ADRESSE-DU-NAS:8091`, puis ajoute la page à l'écran d'accueil.
 
@@ -43,7 +45,7 @@ Sur la tablette, ouvre `http://ADRESSE-DU-NAS:8091`, puis ajoute la page à l'é
 - La musique est relue chaque nuit à 4 h. Pour ne pas attendre, touche **Actualiser la musique**, en bas de l'accueil.
 - **Pochettes :** par défaut, le jukebox n'affiche que les images rangées avec les albums. À l'installation, tu peux lui demander de chercher celles qui manquent sur Deezer, chaque nuit. Il envoie alors le nom de l'artiste et de l'album. Les images sont gardées dans le dossier du paquet, pas dans ta musique. Les albums rares ou mal nommés resteront sans pochette.
 - Pour changer de dossier de musique, désinstalle le paquet puis réinstalle-le. Ta musique n'est pas touchée.
-- Si le pare-feu de DSM est actif, autorise « Jukebox du salon » pour ton réseau local.
+- Si le pare-feu de DSM est actif, autorise « DJukebox » pour ton réseau local.
 
 Le jukebox a été essayé seulement sur un DS218 avec DSM 7.4.1. Le QR code des invités et le volume sont nouveaux dans la version 1.4.0. Si quelque chose ne marche pas chez toi, ouvre une [issue](../../issues) avec ton modèle de NAS, ta version de DSM et le message affiché.
 

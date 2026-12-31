@@ -1,4 +1,4 @@
-# Jukebox du salon, paquet Synology
+# DJukebox, paquet Synology
 
 Un jukebox pour écouter la musique de ton NAS sur une tablette ou un téléphone.
 
@@ -9,7 +9,7 @@ Il faut un NAS Synology avec DSM 7 et de la musique dans un dossier partagé. Fo
 1. Dans DSM, ouvre **Centre de paquets**, puis **Installation manuelle**, et choisis le fichier `.spk`.
 2. DSM prévient que l'éditeur n'est pas vérifié par Synology. C'est normal pour un paquet distribué hors de son catalogue. Ne continue que si tu fais confiance à la personne qui te l'a donné.
 3. Indique le nom de ton dossier de musique, puis valide.
-4. Ouvre **Jukebox du salon** dans le menu de DSM. La première lecture peut prendre plusieurs minutes.
+4. Ouvre **DJukebox** dans le menu de DSM. La première lecture peut prendre plusieurs minutes.
 
 Sur la tablette, ouvre `http://ADRESSE-DU-NAS:8091`, puis ajoute la page à l'écran d'accueil.
 
@@ -26,7 +26,7 @@ Le jukebox reconnaît tout seul le rangement Artiste / Album / Titres et les dos
 - **Disque :** pendant la lecture, touche la pochette en bas à gauche pour voir tourner un vinyle ou un CD. Chaque appareil retient son choix, et tu peux revenir à la simple pochette.
 - **Pochettes :** par défaut, le jukebox n'affiche que les images rangées avec tes albums. À l'installation, tu peux lui demander de chercher celles qui manquent sur Deezer. Il envoie alors le nom de l'artiste et de l'album. Les images sont gardées dans le dossier du paquet, pas dans ta musique.
 - Pour changer de dossier de musique, désinstalle le paquet puis réinstalle-le. Ta musique n'est pas touchée.
-- Si le pare-feu de DSM est actif, autorise « Jukebox du salon » pour ton réseau local.
+- Si le pare-feu de DSM est actif, autorise « DJukebox » pour ton réseau local.
 
 ## Fabriquer le paquet
 

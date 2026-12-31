@@ -47,7 +47,7 @@ contenu = z.getvalue()
 with open(os.path.join(ICI, 'INFO'), encoding='utf-8') as f:
     info = f.read().replace('\r\n', '\n').rstrip('\n') + '\nchecksum="%s"\n' % hashlib.md5(contenu).hexdigest()
 version = re.search(r'^version="(.+)"$', info, re.M).group(1)
-nom = os.path.join(SORTIE, 'Jukebox-du-salon-%s.spk' % version)
+nom = os.path.join(SORTIE, 'DJukebox-%s.spk' % version)
 with tarfile.open(nom, 'w', format=tarfile.GNU_FORMAT) as t:
     ajoute(t, 'INFO', info.encode('utf-8'))
     ajoute(t, 'package.tgz', contenu)
