@@ -83,7 +83,7 @@ aside h2{font-size:22px}
 .el button{padding:0;min-width:44px;color:var(--doux);font-size:18px}
 #auto{margin:0 20px 16px;padding:12px 0 0;border-top:1px solid var(--trait);color:var(--doux);font-size:14px;display:flex;align-items:center;gap:10px;justify-content:space-between}
 #auto button{flex:none;border:1px solid var(--trait);color:var(--texte)}
-footer{grid-column:1/-1;background:var(--haut);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:center;padding:10px 24px calc(10px + env(safe-area-inset-bottom));position:relative}
+footer{grid-column:1/-1;background:var(--haut);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:center;padding:36px 24px calc(10px + env(safe-area-inset-bottom));position:relative}
 #prog{position:absolute;left:0;top:-16px;width:100%;height:36px;margin:0;padding:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:none;--p:0%}
 #prog::-webkit-slider-runnable-track{height:6px;background:linear-gradient(to right,var(--ambre) var(--p),var(--trait) var(--p))}
 #prog::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--ambre)}
@@ -91,14 +91,15 @@ footer{grid-column:1/-1;background:var(--haut);display:grid;grid-template-column
 #prog::-moz-range-progress{height:6px;background:var(--ambre)}
 #prog::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--ambre)}
 #prog:disabled{visibility:hidden}
-.saut{white-space:nowrap;font-variant-numeric:tabular-nums}
+.invite .cmd,.invite #ou,.invite #oupan,.invite #vider,.invite #autobtns,.invite [data-monte],.invite [data-tout],.invite [data-favs],.invite [data-djart],.invite [data-actualise]{display:none}.invite #prog{pointer-events:none}.invite #prog::-webkit-slider-thumb{visibility:hidden}.invite #prog::-moz-range-thumb{visibility:hidden}
+#tc,#td{position:absolute;top:14px;font-size:15px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums;pointer-events:none}#tc{left:24px}#td{right:24px;color:var(--doux)}
 #encours{display:flex;gap:14px;align-items:center;min-width:0;padding:0;text-align:left}
 #encours .poch{width:64px;flex:none}
 #encours div{min-width:0}
 #encours div>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #encours b{font-size:19px}
 #encours small{color:var(--doux);font-size:15px}
-.cmd{display:flex;gap:8px;align-items:center}
+.cmd{display:flex;gap:16px;align-items:center}
 .cmd button{font-weight:600}
 .cmd svg{display:block;width:26px;height:26px;fill:currentColor}
 #lecture{background:var(--ambre);color:var(--encre);border-radius:50%;width:58px;height:58px;padding:16px}
@@ -113,10 +114,17 @@ footer{grid-column:1/-1;background:var(--haut);display:grid;grid-template-column
 #plein{color:var(--texte);padding:0 10px}#plein svg{display:block;width:26px;height:26px;fill:currentColor}
 #ouvrir,#fermer{display:none}
 #ou{color:var(--texte);padding:0 10px}#ou svg{display:block;width:26px;height:26px;fill:currentColor}#ou[aria-pressed=true]{color:var(--ambre)}
-#oupan{position:fixed;right:16px;bottom:112px;z-index:8;width:min(360px,100vw - 32px);max-height:calc(100vh - 130px);overflow:auto;background:var(--haut);border:1px solid var(--trait);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 50px #000a}
+#oupan{position:fixed;right:16px;bottom:138px;z-index:8;width:min(360px,100vw - 32px);max-height:calc(100vh - 156px);overflow:auto;background:var(--haut);border:1px solid var(--trait);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 50px #000a}
 #oupan h2{font-size:22px}#oupan p{margin:0;color:var(--doux)}#oupan .adr{color:var(--texte);font-weight:600;overflow-wrap:anywhere;user-select:text}
+.cartes{display:grid;gap:12px}@media(min-width:600px){.cartes:has([data-qr]){grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}.djcarte[data-qr]{gap:14px;padding:14px}.djcarte[data-qr] svg{width:48px;height:48px}.qr{display:block;width:100%;max-width:300px;margin:0 auto;border-radius:10px}
+#son{color:var(--texte);padding:0 10px}#son svg{display:block;width:26px;height:26px;fill:currentColor}
+#sonpan{position:fixed;right:16px;bottom:138px;z-index:8;width:min(360px,100vw - 32px);background:var(--haut);border:1px solid var(--trait);border-radius:14px;padding:16px 18px;box-shadow:0 18px 50px #000a}#sonpan[hidden]{display:none}#sonpan>div{display:flex;align-items:center;justify-content:space-between;gap:12px}#sonpan h2{font-size:22px}#sonpan>div+div{margin-top:12px}#sonval{font-variant-numeric:tabular-nums}
+#sonpan .contour{flex:none;width:48px;height:48px;padding:0;font-size:22px}#sonreg{flex:1;min-width:0;height:48px;margin:0;background:none;appearance:none;-webkit-appearance:none;touch-action:none;cursor:pointer;--p:100%}
+#sonreg::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--ambre) var(--p),var(--trait) var(--p))}#sonreg::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--ambre)}
+#sonreg::-moz-range-track{height:8px;border-radius:4px;background:var(--trait)}#sonreg::-moz-range-progress{height:8px;border-radius:4px;background:var(--ambre)}#sonreg::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--ambre)}
+
 .lieu{text-align:left;border:1px solid var(--trait);min-height:58px;padding:8px 16px}.lieu>*{display:block}.lieu small{color:var(--doux)}.lieu[aria-pressed=true]{border:2px solid var(--ambre)}
-#msg{position:fixed;left:50%;bottom:112px;transform:translate(-50%,24px);background:var(--texte);color:#1c1411;padding:13px 22px;border-radius:26px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;max-width:88vw}
+#msg{position:fixed;left:50%;bottom:138px;transform:translate(-50%,24px);background:var(--texte);color:#1c1411;padding:13px 22px;border-radius:26px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;max-width:88vw}
 #msg.on{opacity:1;transform:translate(-50%,0)}
 main{grid-area:1/1}aside{grid-area:1/2}footer{grid-row:2;z-index:6}#msg{z-index:9}
 #encours{width:100%;border-radius:8px;min-height:0}#encours:disabled{cursor:default}
@@ -147,13 +155,14 @@ main{grid-area:1/1}aside{grid-area:1/2}footer{grid-row:2;z-index:6}#msg{z-index:
 .gt{min-width:0;max-width:100%}
 .gt h1{font-size:clamp(24px,4.5cqw,46px);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .gt p{color:var(--doux);margin:8px 0 14px;font-size:18px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-#reduire{font-weight:600;color:var(--doux)}
-@container (min-aspect-ratio:6/5){.gi{flex-direction:row;gap:5cqw;padding:20px 5cqw 28px;text-align:left}.scene{--c:min(44cqw,100cqh - 48px)}.gt .actions{justify-content:flex-start}.gt{flex:0 1 auto}}
-@media(max-width:1000px){body{grid-template-columns:minmax(0,1fr)}aside{display:none;position:fixed;inset:0 0 88px auto;width:min(380px,100vw);z-index:5}aside.on{display:flex}#ouvrir,#fermer{display:inline-block;font-weight:600}#temps{display:none}.cmd{gap:2px}.cmd button{padding:0 10px}.barre{flex-wrap:wrap}.barre #q{order:3;flex-basis:100%}}
-@media(max-width:640px){.barre,#vue,footer{padding-left:14px;padding-right:14px}.entete{align-items:flex-start;gap:14px}.entete .poch{width:110px}footer{gap:8px}#encours .poch{width:48px;border-radius:6px}#encours{gap:10px}.grille{grid-template-columns:repeat(auto-fill,minmax(134px,1fr))}.barre nav button{padding:0 9px}}
-@media(max-width:780px){footer{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;z-index:6}#encours{grid-area:1/1}.droite{grid-area:1/2}.cmd{grid-area:2/1/auto/-1;justify-content:center;gap:6px}aside{bottom:0;padding-bottom:146px}#msg,#oupan{bottom:166px}.droite{gap:2px}}
+#maison{position:absolute;left:12px;top:6px;z-index:2;width:52px;height:48px;padding:0;display:grid;place-items:center}#maison svg{width:30px;height:30px;fill:currentColor}
+@container (min-aspect-ratio:6/5){.gi{flex-direction:row;gap:5cqw;padding:20px 5cqw 28px max(5cqw,76px);text-align:left}.scene{--c:min(44cqw,100cqh - 48px)}.gt .actions{justify-content:flex-start}.gt{flex:0 1 auto}}
+@media(max-width:1000px){body{grid-template-columns:minmax(0,1fr)}aside{display:none;position:fixed;inset:0 0 114px auto;width:min(380px,100vw);z-index:5}aside.on{display:flex}#ouvrir,#fermer{display:inline-block;font-weight:600}.cmd{gap:2px}.cmd button{padding:0 10px}.barre{flex-wrap:wrap}.barre #q{order:3;flex-basis:100%}}
+@media(max-width:640px){.barre,#vue,footer{padding-left:14px;padding-right:14px}.entete{align-items:flex-start;gap:14px}.entete .poch{width:110px}footer{gap:8px}#tc{left:14px}#td{right:14px}#encours .poch{width:48px;border-radius:6px}#encours{gap:10px}.grille{grid-template-columns:repeat(auto-fill,minmax(134px,1fr))}.barre nav button{padding:0 9px}}
+@media(max-width:780px){footer{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;z-index:6}#encours{grid-area:1/1}.droite{grid-area:1/2}.cmd{grid-area:2/1/auto/-1;justify-content:center;gap:6px}aside{bottom:0;padding-bottom:172px}#msg,#oupan,#sonpan{bottom:192px}.droite{gap:2px}}
 @media(max-width:640px){.barre{gap:6px}.barre nav{gap:0;flex-basis:100%;justify-content:space-between}.barre nav button{padding:0 6px;font-size:15px}.barre #q{flex-basis:0}#ouvrir{order:4;padding:0 6px;font-size:15px;white-space:nowrap}}
-@media(max-height:480px) and (min-width:600px) and (max-width:1000px){.barre{flex-wrap:nowrap;padding-top:6px;padding-bottom:6px}.barre #q{order:0;flex-basis:0}.barre nav{flex-basis:auto}.barre nav button{padding:0 8px}#ouvrir{order:0;white-space:nowrap}footer{grid-template-columns:minmax(0,1fr) auto auto;gap:8px;padding-top:6px;padding-bottom:6px}#encours{grid-area:1/1}.cmd{grid-area:1/2}.droite{grid-area:1/3}#encours .poch{display:none}aside{bottom:0;padding-bottom:72px}footer{z-index:6}#msg,#oupan{bottom:84px}#oupan{max-height:calc(100vh - 96px)}}
+@media(max-height:480px) and (min-width:600px) and (max-width:1000px){.barre{flex-wrap:nowrap;padding-top:6px;padding-bottom:6px}.barre #q{order:0;flex-basis:0}.barre nav{flex-basis:auto}.barre nav button{padding:0 8px}#ouvrir{order:0;white-space:nowrap}footer{grid-template-columns:minmax(0,1fr) auto auto;gap:8px;padding-top:32px;padding-bottom:4px}#encours{grid-area:1/1}.cmd{grid-area:1/2}.droite{grid-area:1/3}#encours .poch{display:none}aside{bottom:0;padding-bottom:96px}footer{z-index:6}#msg,#oupan,#sonpan{bottom:108px}#oupan{max-height:calc(100vh - 120px)}}
+@media(max-width:599px){footer{grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 0}#encours{grid-area:1/1/auto/3}.droite{display:contents}#ou{grid-area:1/3}#aime .coeur{grid-area:1/4}#son{grid-area:2/1;justify-self:start}.cmd{grid-area:2/1/auto/-1;justify-self:center;gap:18px}#plein{grid-area:2/4;justify-self:end}.invite #plein{grid-area:1/3}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -167,13 +176,14 @@ main{grid-area:1/1}aside{grid-area:1/2}footer{grid-row:2;z-index:6}#msg{z-index:
   <div id="vue"></div>
 </main>
 <aside id="cote" aria-label="File d'attente"><header><h2>À suivre</h2><div><button id="vider" class="lien" hidden>Vider</button><button id="fermer" aria-label="Fermer la file d'attente">Fermer</button></div></header><div id="file"></div><div id="auto"><span id="autotxt"></span><div id="autobtns"></div></div></aside>
-<section id="grand" aria-label="Morceau en cours" hidden><div class="hautg"><div class="choix" role="group" aria-label="Affichage du disque"><button data-forme="cd">CD</button><button data-forme="vinyle">Vinyle</button><button data-forme="pochette">Pochette</button></div><button id="reduire">Réduire</button></div><div class="gi" id="gi"><div class="scene" id="scene"><div id="places"></div><svg id="bras" viewBox="0 0 1120 1000" preserveAspectRatio="xMinYMin meet" aria-hidden="true"><circle cx="1010" cy="120" r="62" fill="#2c2320" stroke="#3b302c" stroke-width="4"/><g id="tige"><rect x="992" y="24" width="36" height="58" rx="8" fill="#8d8580"/><rect x="1003" y="70" width="14" height="590" rx="7" fill="#d8d2cc"/><path d="M990 640h40l-5 96h-30z" fill="#ffb224"/><rect x="1007" y="734" width="6" height="8" fill="#f8efe6"/></g><circle cx="1010" cy="120" r="30" fill="#b9a99d"/><circle cx="1010" cy="120" r="11" fill="#2c2320"/></svg></div><div class="gt" id="gt"></div></div></section>
+<section id="grand" aria-label="Morceau en cours" hidden><button id="maison" aria-label="Revenir à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 12h3v9h5v-6h4v6h5v-9h3z"/></svg></button><div class="hautg"><div class="choix" role="group" aria-label="Affichage du disque"><button data-forme="cd">CD</button><button data-forme="vinyle">Vinyle</button><button data-forme="pochette">Pochette</button></div></div><div class="gi" id="gi"><div class="scene" id="scene"><div id="places"></div><svg id="bras" viewBox="0 0 1120 1000" preserveAspectRatio="xMinYMin meet" aria-hidden="true"><circle cx="1010" cy="120" r="62" fill="#2c2320" stroke="#3b302c" stroke-width="4"/><g id="tige"><rect x="992" y="24" width="36" height="58" rx="8" fill="#8d8580"/><rect x="1003" y="70" width="14" height="590" rx="7" fill="#d8d2cc"/><path d="M990 640h40l-5 96h-30z" fill="#ffb224"/><rect x="1007" y="734" width="6" height="8" fill="#f8efe6"/></g><circle cx="1010" cy="120" r="30" fill="#b9a99d"/><circle cx="1010" cy="120" r="11" fill="#2c2320"/></svg></div><div class="gt" id="gt"></div></div></section>
 <footer>
   <input type="range" id="prog" min="0" max="1000" value="0" step="1" aria-label="Position dans le morceau" disabled>
   <button id="encours" aria-label="Voir la pochette en grand"></button>
-  <div class="cmd" id="cmd"><button id="precedent" aria-label="Titre précédent"><svg viewBox="0 0 24 24"><path d="M19 4L8 12l11 8zM4 4h3v16H4z"/></svg></button><button id="recule" class="saut" aria-label="Reculer de 10 secondes">−10 s</button><button id="lecture" aria-label="Lecture ou pause"></button><button id="avance" class="saut" aria-label="Avancer de 10 secondes">+10 s</button><button id="suivant" aria-label="Titre suivant"><svg viewBox="0 0 24 24"><path d="M5 4l11 8-11 8zM17 4h3v16h-3z"/></svg></button></div>
-  <div class="droite"><span id="temps"></span><button id="ou" aria-label="Où jouer la musique" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M2 5h13v2H4v9h7v2H2zM17 8h5v12h-9V8zm-2 2v8h5v-8zM16.200 13a1.300 1.300 0 1 0 2.600 0a1.300 1.300 0 1 0-2.600 0z" fill-rule="evenodd"/></svg></button><button id="plein" aria-label="Plein écran" hidden><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button><span id="aime" style="display:contents"></span></div>
+  <div class="cmd" id="cmd"><button id="precedent" aria-label="Titre précédent"><svg viewBox="0 0 24 24"><path d="M19 4L8 12l11 8zM4 4h3v16H4z"/></svg></button><button id="lecture" aria-label="Lecture ou pause"></button><button id="suivant" aria-label="Titre suivant"><svg viewBox="0 0 24 24"><path d="M5 4l11 8-11 8zM17 4h3v16h-3z"/></svg></button></div>
+  <span id="tc"></span><span id="td"></span><div class="droite"><button id="son" aria-label="Volume" hidden></button><button id="ou" aria-label="Où jouer la musique" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M2 5h13v2H4v9h7v2H2zM17 8h5v12h-9V8zm-2 2v8h5v-8zM16.200 13a1.300 1.300 0 1 0 2.600 0a1.300 1.300 0 1 0-2.600 0z" fill-rule="evenodd"/></svg></button><button id="plein" aria-label="Plein écran" hidden><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button><span id="aime" style="display:contents"></span></div>
 </footer>
+<div id="sonpan" role="group" aria-label="Volume du jukebox" hidden><div><h2>Volume</h2><b id="sonval"></b></div><div><button id="sonmoins" class="contour" aria-label="Baisser">−</button><input id="sonreg" type="range" min="0" max="100" step="1" aria-label="Volume"><button id="sonplus" class="contour" aria-label="Monter">+</button></div></div>
 <div id="oupan" role="group" aria-label="Choix de l'appareil" hidden></div>
 <div id="msg" role="status"></div>
 <script>
@@ -201,6 +211,10 @@ const melange=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.random()*(
 const longs=vrais.filter(a=>a.s.length>4), accueil=melange(longs.length>5?longs:vrais).slice(0,12), accueilC=melange(compils.filter(a=>a.s.length>9)).slice(0,6);
 // distant : cet appareil commande le jukebox ; roleJ : cet appareil est le jukebox
 let distant=null, roleJ=false, bloque=false;
+// Mode invite : ouvert par le QR code (?tele). On peut ajouter des titres un par un et retirer les siens, rien d'autre
+const invite=/^\?tele/.test(location.search)&&(()=>{try{return localStorage.getItem('jukebox-role')!=='1'}catch(e){return true}})(), CLEMIENS='jukebox-mes-titres';
+const miens=new Set((()=>{try{const l=JSON.parse(sessionStorage.getItem(CLEMIENS)||'[]');return Array.isArray(l)?l:[]}catch(e){return[]}})());
+document.body.classList.toggle('invite',invite);
 let file=[], cours=null, joue=false, vue={v:'accueil'}, piles=[], aVider=0;
 // Favoris : enregistres sur cet appareil, par chemin de fichier (dossier/fichier pour un titre, dossier/ pour un album)
 const CLE='jukebox-favoris', cleT=(a,i)=>a.d+'/'+a.f[i], cleA=a=>a.d+'/';
@@ -227,7 +241,7 @@ const ligne=(a,i,n)=>{const r=ref(a,i),d=dans(r);return `<div class="lig"><butto
 function dessine(garde){const z=$('#vue'),haut=z.scrollTop;let h='';const v=vue.v;
   if(!A.length)h='<div class="rangee"><h2>Préparation du jukebox</h2></div><p class="vide" id="maj">Connexion au NAS…</p>';
   else if(v==='dj')h=vueDJ();
-  else if(v==='accueil')h=`${carteDJ()}<div class="rangee"${genres.length?"":" hidden"}><h2>Envie de quoi ?</h2></div><div class="genres">${genres.map((g,i)=>`<button class="genre" style="background:${COUL[i%8]}" data-al="${g.id}">${esc(g.t)}<small>${g.s.length} titres</small></button>`).join('')}</div><div class="rangee"><h2>À redécouvrir</h2><button class="lien" data-v="albums">Tous les albums</button></div>${grille(accueil)}${recents.length?`<div class="rangee"><h2>Ajoutés récemment</h2><button class="lien" data-tri="recent">Tout voir</button></div>${grille(recents.slice(0,6))}`:''}<div class="rangee"><h2>Par année</h2></div><div class="tris">${decenniesDe(disques).map(d=>`<button data-dec="${d}">${nomDec(d)}</button>`).join('')}</div><div class="rangee"${accueilC.length?"":" hidden"}><h2>Compils et mixes</h2><button class="lien" data-v="compils">Tout voir</button></div>${grille(accueilC)}<p class="vide" id="maj"></p>`;
+  else if(v==='accueil')h=`<div class="cartes">${carteDJ()}${carteQR()}</div><div class="rangee"${genres.length?"":" hidden"}><h2>Envie de quoi ?</h2></div><div class="genres">${genres.map((g,i)=>`<button class="genre" style="background:${COUL[i%8]}" data-al="${g.id}">${esc(g.t)}<small>${g.s.length} titres</small></button>`).join('')}</div><div class="rangee"><h2>À redécouvrir</h2><button class="lien" data-v="albums">Tous les albums</button></div>${grille(accueil)}${recents.length?`<div class="rangee"><h2>Ajoutés récemment</h2><button class="lien" data-tri="recent">Tout voir</button></div>${grille(recents.slice(0,6))}`:''}<div class="rangee"><h2>Par année</h2></div><div class="tris">${decenniesDe(disques).map(d=>`<button data-dec="${d}">${nomDec(d)}</button>`).join('')}</div><div class="rangee"${accueilC.length?"":" hidden"}><h2>Compils et mixes</h2><button class="lien" data-v="compils">Tout voir</button></div>${grille(accueilC)}<p class="vide" id="maj"></p>`;
   else if((v==='albums'||v==='compils')&&vue.tri){const an=vue.tri==='annee',base=v==='albums'?disques:disques.filter(a=>a.c!=='01'),decennies=decenniesDe(base),dec=vue.dec||(decennies.includes('2000')?'2000':decennies[0]),n=vue.n||60;
     const l=an?base.filter(a=>decennie(a)===dec).sort((x,y)=>x.y.localeCompare(y.y)||parNom(x,y)):recents.filter(a=>v==='albums'||a.c!=='01'), gr=new Map();
     for(const a of l.slice(0,n)){const k=an?a.y:a.n;gr.get(k)?.push(a)||gr.set(k,[a])}
@@ -248,7 +262,7 @@ function dessine(garde){const z=$('#vue'),haut=z.scrollTop;let h='';const v=vue.
 
 function etat(){
   $('#nb').textContent=total();
-  $('#file').innerHTML=file.slice(0,100).map((x,i)=>{const a=A[x.a];return `<div class="el">${poch(a)}<div><b>${esc(a.s[x.i])}</b><small>${esc(a.a||a.t)}</small></div>${i?`<button data-monte="${i}" aria-label="Passer en premier">↑</button>`:''}<button data-ote="${i}" aria-label="Retirer ${esc(a.s[x.i])} de la file">✕</button></div>`}).join('')+(total()>100?`<p class="vide" style="padding:14px 10px">Et ${total()-100} autres titres ensuite.</p>`:'')||'<p class="vide" style="padding:14px 10px">La file est vide. Touche un titre pour l\'ajouter.</p>';
+  $('#file').innerHTML=file.slice(0,100).map((x,i)=>{const a=A[x.a];return `<div class="el">${poch(a)}<div><b>${esc(a.s[x.i])}</b><small>${esc(a.a||a.t)}</small></div>${i?`<button data-monte="${i}" aria-label="Passer en premier">↑</button>`:''}${invite&&!miens.has(cleT(a,x.i))?'':`<button data-ote="${i}" aria-label="Retirer ${esc(a.s[x.i])} de la file">✕</button>`}</div>`}).join('')+(total()>100?`<p class="vide" style="padding:14px 10px">Et ${total()-100} autres titres ensuite.</p>`:'')||'<p class="vide" style="padding:14px 10px">La file est vide. Touche un titre pour l\'ajouter.</p>';
   $('#encours').innerHTML=cours?`${poch(A[cours.a])}<div><b>${esc(A[cours.a].s[cours.i])}</b><small>${distant?'Jukebox : ':''}${esc(A[cours.a].a||A[cours.a].t)}</small></div>`:distant?`<div><b>${la?'Rien ne joue sur le jukebox':'Jukebox pas ouvert'}</b><small>${la?'Touche un titre pour le lancer':'Ouvre-le sur la tablette du salon'}</small></div>`:'<div><b>Choisis le premier titre</b><small>La musique démarre dès que tu en touches un</small></div>';
   if(roleJ)publie();$('#encours').disabled=!cours;peintGrand();
   $('#prog').disabled=!cours;$('#vider').hidden=!file.length;
@@ -299,7 +313,7 @@ const lecteurs=[new Audio(),new Audio()], autre=()=>lecteurs[son===lecteurs[0]?1
 const sur=(t,f)=>lecteurs.forEach(x=>x.addEventListener(t,()=>{if(x===son)f()}));
 const mn=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"";
 function libere(x){x.pause();if(x.getAttribute('src')!==null){x.removeAttribute('src');x.load()}}
-function jouer(){finFondu();pret=null;essais=0;libere(autre());son.volume=1;const a=A[cours.a];son.src=url(a,a.f[cours.i]);son.play().catch(e=>{if(e.name==="NotAllowedError"){joue=false;bloque=true;etat();dis("Touche un titre pour lancer la musique")}});annonce()}
+function jouer(){finFondu();pret=null;essais=0;libere(autre());son.volume=gain();const a=A[cours.a];son.src=url(a,a.f[cours.i]);son.play().catch(e=>{if(e.name==="NotAllowedError"){joue=false;bloque=true;etat();dis("Touche un titre pour lancer la musique")}});annonce()}
 function annonce(){const a=A[cours.a];if(dj)djNote(cours);
   if("mediaSession"in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:a.s[cours.i],artist:a.a||a.t,album:a.t})}
 sur("ended",()=>suivant());
@@ -310,11 +324,12 @@ function precedent(){if(distant)return ordre('precedent');if(!cours)return;if(so
 const pe=()=>{$("#plein").hidden=!document.fullscreenEnabled||!!document.fullscreenElement||matchMedia("(display-mode:fullscreen)").matches};document.addEventListener("fullscreenchange",pe);pe();
 document.addEventListener("click",e=>{const c=e.composedPath(),q=$("#cote");if(q.classList.contains("on")&&!c.includes(q)&&!c.includes($("#ouvrir"))&&!c.includes($("footer")))q.classList.remove("on")});
 let glisse=false;const barre=$("#prog"),peint=v=>{barre.style.setProperty("--p",v/10+"%")};
-barre.addEventListener("input",()=>{glisse=true;peint(barre.value);const d=temps().d;if(d)$("#temps").textContent=mn(d*barre.value/1000)+" / "+mn(d)});
+barre.addEventListener("input",()=>{glisse=true;peint(barre.value);const d=temps().d;if(d)ecritTemps(d*barre.value/1000,d)});
 barre.addEventListener("change",()=>{if(distant)ordre('va',{p:barre.value/1000});else if(isFinite(son.duration))son.currentTime=Math.min(son.duration-1,son.duration*barre.value/1000);glisse=false});
 if("mediaSession"in navigator)for(const[k,x]of[["play",()=>{joue=true;son.play();etat()}],["pause",()=>{joue=false;finFondu();son.pause();etat()}],["seekbackward",()=>saute(-10)],["seekforward",()=>saute(10)]])try{navigator.mediaSession.setActionHandler(k,x)}catch(e){}
 sur("timeupdate",()=>{if(distant)return;surveille();montreTemps()});
-function montreTemps(){bras();if(glisse)return;const{c,d}=temps();barre.value=d?c/d*1000:0;peint(barre.value);$("#temps").textContent=d?mn(c)+" / "+mn(d):""}
+function ecritTemps(c,d){$('#tc').textContent=d?mn(c):'';$('#td').textContent=d?mn(d):''}
+function montreTemps(){bras();if(glisse)return;const{c,d}=temps();barre.value=d?c/d*1000:0;peint(barre.value);ecritTemps(c,d)}
 document.addEventListener("error",e=>{const i=e.target;if(i.tagName==="IMG"&&i.classList.contains("poch"))i.outerHTML=poch({a:i.dataset.a,t:i.dataset.t})},true);
 let mt;function dis(t){const m=$('#msg');m.textContent=t;m.classList.add('on');clearTimeout(mt);mt=setTimeout(()=>m.classList.remove('on'),2200)}
 function hasard(){const x=dj&&djChoix();if(x)return x;const a=A[Math.random()*A.length|0],i=Math.random()*a.s.length|0;return{a:a.id,i,r:ref(a,i),auto:1}}
@@ -370,7 +385,7 @@ function djLance(g){if(distant)return ordre('dj',{g},'C\'est parti !');const lis
   if(cours&&joue){finFondu();essais=0;prepare(1);etat();dessine(1);dis('C\'est parti ! Le mix arrive')}else{suivant();dessine(1);dis('C\'est parti !')}}
 function djStop(){if(distant)return ordre('djstop');dj=null;if(pret&&!fondu)libere(autre());pret=null;vuGrand='';etat();dessine(1);dis('DJ arrêté, le titre en cours continue')}
 function djNon(){if(distant)return ordre('djnon');const f=cours&&fiches.get(cours.r);if(f){soiree.non.add(f.c);djGarde()}suivant();dis('Compris, plus celui-là ce soir')}
-function finFondu(){if(!fondu)return;clearInterval(fondu.t);const x=fondu.x;fondu=null;libere(x);son.volume=1}
+function finFondu(){if(!fondu)return;clearInterval(fondu.t);const x=fondu.x;fondu=null;libere(x);son.volume=gain()}
 // Charge le titre suivant dans l'autre lecteur ; "vite" : l'enchaine des qu'il est pret
 function prepare(vite){if(pret||fondu||!dj||essais>=8)return;const x=file[0]||djChoix();if(!x)return;essais++;pret={x,ok:false,vite};const a=A[x.a],o=autre();o.preload='auto';o.src=url(a,a.f[x.i]);o.load()}
 function refuse(){const p=pret;pret=null;if(p.x.auto){const f=fiches.get(p.x.r);if(f)soiree.vus.add(f.c);prepare(p.vite)}else essais=9}
@@ -382,10 +397,10 @@ function surveille(){if(!dj||!joue||fondu||glisse)return;const r=son.duration-so
   prepare();if(pret&&pret.ok&&r<=FONDU)enchaine(Math.max(.5,r))}
 function enchaine(s){const vieux=son,x=pret.x,t0=performance.now();pret=null;essais=0;if(file[0]&&file[0].r===x.r)file.shift();
   if(cours){passes.push(cours);if(passes.length>50)passes.shift()}cours=x;son=autre();son.volume=0;son.play().catch(()=>{});
-  fondu={x:vieux,t:setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/(s*1000));son.volume=Math.sin(p*Math.PI/2);vieux.volume=Math.cos(p*Math.PI/2);if(p>=1)finFondu()},50)};
+  fondu={x:vieux,t:setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/(s*1000));son.volume=gain()*Math.sin(p*Math.PI/2);vieux.volume=gain()*Math.cos(p*Math.PI/2);if(p>=1)finFondu()},50)};
   annonce();etat();if(LISTES.includes(vue.v))dessine(1)}
 const DISQUE='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#ffb224"/><circle cx="50" cy="50" r="33" fill="none" stroke="#241700" stroke-width="3"/><circle cx="50" cy="50" r="24" fill="none" stroke="#241700" stroke-width="3"/><circle cx="50" cy="50" r="12" fill="#241700"/><circle cx="50" cy="50" r="3" fill="#ffb224"/></svg>';
-const carteDJ=()=>`<button class="djcarte${dj?' djoui':''}" data-v="dj">${DISQUE}<span><b>${dj?'Le DJ est aux platines':'DJ virtuel'}</b><span>${dj?esc(dj.nom):'Choisis un style, une époque ou un artiste, il enchaîne tout seul'}</span></span></button>`;
+const carteDJ=()=>invite?`<div class="djcarte">${DISQUE}<span><b>Choisis la musique</b><span>Cherche un titre et touche + : il passera sur le jukebox</span></span></div>`:`<button class="djcarte${dj?' djoui':''}" data-v="dj">${DISQUE}<span><b>${dj?'Le DJ est aux platines':'DJ virtuel'}</b><span>${dj?esc(dj.nom):'Choisis un style, une époque ou un artiste, il enchaîne tout seul'}</span></span></button>`;
 function vueDJ(){const n=djListe(reg),tot=n[0].length+n[1].length,puce=(k,v,t,on)=>`<button data-${k}="${esc(v)}" aria-pressed="${on}">${t}</button>`,dec=[...new Set(djAnnees.map(y=>y-y%10))],op=v=>djAnnees.map(y=>`<option${y===v?' selected':''}>${y}</option>`).join('');
   return `<button class="lien" data-v="accueil">Retour</button>${dj?`<div class="rangee"><h2>Le DJ joue : ${esc(dj.nom)}</h2></div><div class="actions"><button class="contour" data-dj="non">Pas celui-là</button><button class="contour" data-dj="stop">Arrêter le DJ</button></div>`:''}
   ${reg.ar?`<div class="rangee"><h2>Autour de ${esc(reg.ar)}</h2></div><div class="tris">${puce('djr','','Choisir un style ou une époque à la place',false)}</div>`:`<div class="rangee"><h2>Style</h2></div><div class="tris">${puce('djs','','Tous',!reg.st.length)}${djStyles.map(([s,c])=>puce('djs',s,`${esc(s)}<small>${c}</small>`,reg.st.includes(s))).join('')}</div>
@@ -425,15 +440,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(d.ote){if(distant){const x=file[+d.ote];return ordre('ote',{k:cleT(A[x.a],x.i)})}file.splice(+d.ote,1);etat();dessine(1);dis("Titre retiré de la file")}
   else if(d.monte){if(distant){const x=file[+d.monte];return ordre('monte',{k:cleT(A[x.a],x.i)})}file.unshift(...file.splice(+d.monte,1));etat()}
   else if(b.id==='encours')$('#grand').hidden?ouvreGrand():fermeGrand();
-  else if(b.id==='reduire')fermeGrand();else if(d.forme)choisitForme(d.forme);
+  else if(b.id==='maison'){fermeGrand();piles=[];vue={v:'accueil'};$('#q').value='';dessine()}else if(d.forme)choisitForme(d.forme);
   else if(d.voir){fermeGrand();if(vue.v!=='album'||vue.id!==+d.voir)va({v:'album',id:+d.voir})}
   else if(b.id==='ouvrir')$('#cote').classList.toggle('on');
   else if(b.id==='fermer')$('#cote').classList.remove('on');
   else if(b.id==='vider'){if(Date.now()-aVider<4000){aVider=0;vide()}else{aVider=Date.now();dis('Touche encore « Vider » pour effacer toute la file')}}
   else if(b.id==='suivant')suivant();
   else if(b.id==='plein')document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>dis('Plein écran refusé par le navigateur'));
-  else if(b.id==='recule')saute(-10);
-  else if(b.id==='avance')saute(10);
   else if(b.id==='precedent')precedent();
   else if(b.id==='lecture'){if(!cours)suivant();else met(!joue)}});
 let rt;$('#q').addEventListener('input',e=>{clearTimeout(rt);rt=setTimeout(()=>{const q=e.target.value.trim();if(q.length>1){vue={v:'recherche',q};piles=[]}else vue={v:'accueil'};dessine()},180)});
@@ -462,19 +475,19 @@ let dispo=false, la=false, lien=false, flux=null, relance=0, garde=null, vuMiroi
 const memorise=(z,k,v)=>{try{v?z.setItem(k,v):z.removeItem(k)}catch(e){}}, titreDe=k=>{const x=parCle.get(k);return x&&x.length===2?x:null};
 async function poste(chemin,objet){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{return(await fetch(RELAIS+chemin,{method:'POST',headers:{'X-Jukebox':'1'},body:JSON.stringify(objet),signal:c.signal})).status}catch(e){return 0}finally{clearTimeout(t)}}
 // Cote telephone : les ordres partent l'un apres l'autre, dans l'ordre ou on les donne
-function ordre(c,x,m){chaine=chaine.then(async()=>{const r=await poste('/ordre',{c,...x});if(r!==200)dis(r===409?'Le jukebox n\'est pas ouvert dans le salon':'Le jukebox ne répond pas');else if(m)dis(m)})}
+function ordre(c,x,m){if(invite&&!(c==='ajoute'&&x.l.length===1)&&!(c==='ote'&&miens.has(x.k)))return dis('En invité, tu peux seulement ajouter des titres, un par un');return chaine=chaine.then(async()=>{const r=await poste('/ordre',{c,...x});if(r!==200)dis(r===409?'Le jukebox n\'est pas ouvert dans le salon':'Le jukebox ne répond pas');else{if(m)dis(m);if(invite&&c==='ajoute'){miens.add(x.l[0]);memorise(sessionStorage,CLEMIENS,JSON.stringify([...miens]));etat()}}})}
 function miroir(s){if(!distant)return;const l=(Array.isArray(s.f)?s.f:[]).map(titreDe).filter(Boolean),c=titreDe(s.c),v=JSON.stringify([s.f,s.n,s.c]),change=v!==vuMiroir,en=([a,i])=>({a:a.id,i,r:ref(a,i)});
-  distant={n:+s.n||0,p:+s.p||0,d:+s.d||0,t:performance.now()-(s.j?(+s.age||0)*1000:0)};joue=!!s.j&&la;vuMiroir=v;
+  distant={n:+s.n||0,p:+s.p||0,d:+s.d||0,t:performance.now()-(s.j?(+s.age||0)*1000:0),v:s.v};if(s.v>=0&&s.v<=1&&Date.now()-tVol>1500)vol=s.v;peintVol();joue=!!s.j&&la;vuMiroir=v;
   if(change){file=l.map(en);cours=c?en(c):null}
   if((dj?dj.nom:'')!==(s.dj||'')){dj=s.dj?{nom:String(s.dj)}:null;vuGrand='';if(vue.v==='dj'||vue.v==='accueil')dessine(1)}
   etat();montreTemps();if(change&&LISTES.includes(vue.v))dessine(1);if(s.m)dis('Touche une fois l\'écran du jukebox pour autoriser le son')}
 // Cote jukebox : dit ce qu'il joue, et obeit
-function publie(){clearTimeout(tPublie);tPublie=setTimeout(()=>{const c=x=>cleT(A[x.a],x.i),s={f:file.slice(0,100).map(c),n:file.length,c:cours?c(cours):'',j:joue,p:son.currentTime,d:son.duration,dj:dj?dj.nom:'',m:bloque};bloque=false;chaine=chaine.then(()=>poste('/etat?id='+MOI,s))},120)}
+function publie(){clearTimeout(tPublie);tPublie=setTimeout(()=>{const c=x=>cleT(A[x.a],x.i),s={f:file.slice(0,100).map(c),n:file.length,c:cours?c(cours):'',j:joue,p:son.currentTime,d:son.duration,dj:dj?dj.nom:'',m:bloque,v:vol};bloque=false;chaine=chaine.then(()=>poste('/etat?id='+MOI,s))},120)}
 function obeit(o){const ou=()=>file.findIndex(x=>cleT(A[x.a],x.i)===o.k);let i;
   if(o.c==='lecture')cours?met(!!o.j):suivant();
   else if(o.c==='suivant')suivant();
   else if(o.c==='precedent')precedent();
-  else if(o.c==='saute')saute(o.s<0?-10:10);
+  else if(o.c==='volume'){if(o.v>=0&&o.v<=1)regleVol(+o.v)}else if(o.c==='saute')saute(o.s<0?-10:10);
   else if(o.c==='va'){if(o.p>=0&&o.p<=1&&isFinite(son.duration))son.currentTime=Math.min(son.duration-1,son.duration*o.p)}
   else if(o.c==='ajoute'){const l=(Array.isArray(o.l)?o.l:[]).map(titreDe).filter(Boolean);if(l.length)ajouteListe(l)}
   else if(o.c==='ote'){if((i=ou())>=0){file.splice(i,1);etat();dessine(1)}}
@@ -491,16 +504,41 @@ function ecoute(role){raccroche();const f=flux=new EventSource(`${RELAIS}/ecoute
   lit('etat',miroir);lit('ordre',x=>{if(roleJ)obeit(x)});
   lit('remplace',x=>{roleJ=false;raccroche();if(x.id!==MOI){memorise(localStorage,CLEROLE,'');dis('Un autre appareil est devenu le jukebox')}peintOu()})}
 function commande(){if(distant||roleJ)return;finFondu();if(pret)libere(autre());pret=null;son.pause();garde={file,cours,dj};distant={n:0,p:0,d:0,t:0};file=[];cours=dj=null;joue=false;vuMiroir='';fermeGrand();memorise(sessionStorage,CLETELE,'1');ecoute('telecommande');etat();dessine(1);montreTemps()}
-function reprend(){if(!distant)return;distant=null;raccroche();memorise(sessionStorage,CLETELE,'');({file,cours,dj}=garde);joue=false;vuGrand='';fermeGrand();etat();dessine(1);montreTemps();demande()}
+function reprend(){if(!distant)return;if(/^\?tele/.test(location.search))history.replaceState(history.state,'',location.pathname);distant=null;raccroche();memorise(sessionStorage,CLETELE,'');({file,cours,dj}=garde);joue=false;vuGrand='';fermeGrand();etat();dessine(1);montreTemps();demande()}
 async function devient(){if(la&&Date.now()-aPrendre>5000){aPrendre=Date.now();return dis('Un jukebox est déjà ouvert. Touche encore pour prendre sa place')}aPrendre=0;
   if(await poste('/prends?id='+MOI,{})!==200)return dis('Le NAS ne répond pas');reprend();roleJ=true;memorise(localStorage,CLEROLE,'1');ecoute('jukebox');peintOu();dis('Cet appareil est maintenant le jukebox')}
-function peintOu(){const b=$('#ou'),p=$('#oupan');b.hidden=!dispo&&!distant&&!roleJ;b.setAttribute('aria-pressed',!!distant||roleJ);if(b.hidden)p.hidden=true;
-  p.innerHTML=roleJ?`<h2>Cet appareil est le jukebox</h2><p>${lien?'Pour le commander, ouvre cette adresse sur un téléphone de la maison, puis touche le même bouton qu\'ici :':'Le NAS ne répond pas, les téléphones ne peuvent pas le commander pour l\'instant.'}</p>${lien?`<p class="adr">${esc(location.host+location.pathname)}</p>`:''}<button class="contour" data-ou="fin">Ne plus être le jukebox</button>`
-    :`<h2>Où jouer la musique ?</h2><button class="lieu" data-ou="ici" aria-pressed="${!distant}"><b>Sur cet appareil</b></button><button class="lieu" data-ou="la" aria-pressed="${!!distant}"><b>Sur le jukebox du salon</b><small>${la?'Cet appareil sert de télécommande':'Il n\'est pas ouvert pour l\'instant'}</small></button><button class="lien" data-ou="etre">Faire de cet appareil le jukebox</button>`}
+// QR code (octets, correction M, versions 1 a 6), sans bibliotheque
+function qr(texte){const o=[...new TextEncoder().encode(texte)],V=[[16,10,1],[28,16,1],[44,26,1],[64,18,2],[86,24,2],[108,16,4]],v=V.findIndex(x=>x[0]-2>=o.length)+1;if(!v)return'';
+  const[nd,ne,nb]=V[v-1],n=17+4*v,E=[],L=[];for(let i=0,x=1;i<255;i++){E[i]=x;L[x]=i;x<<=1;if(x>255)x^=285}
+  const fois=(a,b)=>a&&b?E[(L[a]+L[b])%255]:0,q=[4,o.length>>4,o.length&15,...o.flatMap(x=>[x>>4,x&15]),0],d=[];for(let i=0;i<q.length;i+=2)d.push(q[i]<<4|q[i+1]);for(let i=0;d.length<nd;i++)d.push(i%2?17:236);
+  let g=[1];for(let i=0;i<ne;i++){const h=[...g,0];g.forEach((x,j)=>h[j+1]^=fois(x,E[i]));g=h}
+  const tb=nd/nb,B=[],C=[];for(let b=0;b<nb;b++){const u=d.slice(b*tb,(b+1)*tb),r=[...u,...Array(ne).fill(0)];for(let i=0;i<tb;i++){const f=r[i];g.forEach((x,j)=>r[i+j]^=fois(x,f))}B.push(u);C.push(r.slice(tb))}
+  const s=[];for(let i=0;i<tb;i++)for(const u of B)s.push(u[i]);for(let i=0;i<ne;i++)for(const u of C)s.push(u[i]);
+  const m=Array.from({length:n},()=>Array(n).fill(null)),carre=(y,x,r,noir)=>{for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++)if(m[y+i]&&x+j>=0&&x+j<n)m[y+i][x+j]=noir(Math.max(Math.abs(i),Math.abs(j)))};
+  for(const[y,x]of[[3,3],[3,n-4],[n-4,3]])carre(y,x,4,k=>k!==2&&k!==4);if(v>1)carre(n-7,n-7,2,k=>k!==1);for(let i=8;i<n-8;i++)m[6][i]=m[i][6]=i%2===0;
+  for(let i=0;i<15;i++){const b=(0x5412>>i&1)===1;if(i<6)m[i][8]=b;else if(i<8)m[i+1][8]=b;else m[8][i===8?7:14-i]=b;if(i<8)m[8][n-1-i]=b;else m[n-15+i][8]=b}m[n-8][8]=true;
+  let k=0;for(let c=n-1;c>0;c-=2){if(c===6)c=5;for(let i=0;i<n;i++)for(let j=0;j<2;j++){const x=c-j,y=(c+1&2)?i:n-1-i;if(m[y][x]===null){m[y][x]=((s[k>>3]>>(7-(k&7))&1)===1)!==((x+y)%2===0);k++}}}
+  let p='';m.forEach((l,y)=>l.forEach((b,x)=>{if(b)p+=`M${x+4} ${y+4}h1v1h-1z`}));return`<svg class="qr" viewBox="0 0 ${n+8} ${n+8}" role="img" aria-label="QR code de la télécommande"><path fill="#fff" d="M0 0h${n+8}v${n+8}H0z"/><path fill="#000" shape-rendering="crispEdges" d="${p}"/></svg>`}
+const INVITE=location.origin+location.pathname+'?tele', carteQR=()=>roleJ&&lien?`<button class="djcarte" data-qr><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm5 0h3v3h-3zm-3 4h3v4h-5v-2h2zm4 1h2v3h-2z"/></svg><span><b>QR code</b><span>Choisis le prochain titre</span></span></button>`:'';
+let vuQR=false,aLacher=0;// Volume du jukebox, regle ici ou depuis une telecommande. Le reglage de la tablette elle-meme reste le maximum
+const CLEVOL='jukebox-volume';let tVol=0,volVeut=null,volPart=false,vol=(()=>{try{const x=parseFloat(localStorage.getItem(CLEVOL));if(x>=0&&x<=1)return x<.1?.5:x}catch(e){}return 1})();
+function gain(){return roleJ?vol*vol:1}
+function regleVol(v){vol=Math.round(v*100)/100;if(!fondu)son.volume=gain();memorise(localStorage,CLEVOL,String(vol));peintVol();publie()}
+async function choisitVol(v){v=Math.max(0,Math.min(1,v));if(!distant)return regleVol(v);tVol=Date.now();vol=v;peintVol();volVeut=v;if(volPart)return;volPart=true;while(volVeut!==null){const x=volVeut;volVeut=null;await ordre('volume',{v:x})}volPart=false}
+function peintVol(){const oui=!invite&&(roleJ||!!distant&&la&&distant.v>=0),b=$('#son'),n=Math.round(vol*100);b.hidden=!oui;if(!oui)$('#sonpan').hidden=true;
+  b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="${!n?'M16 9.500l5 5M21 9.500l-5 5':n<50?'M15.500 9a4.200 4.200 0 0 1 0 6':'M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11'}"/></svg>`;b.setAttribute('aria-label','Volume, '+n+' %');
+  $('#sonval').textContent=n+' %';const r=$('#sonreg');if(+r.value!==n)r.value=n;r.style.setProperty('--p',n+'%')}
+$('#sonreg').addEventListener('input',e=>choisitVol(e.target.value/100));
+$('#sonmoins').addEventListener('click',()=>choisitVol(vol-.05));$('#sonplus').addEventListener('click',()=>choisitVol(vol+.05));
+$('#son').addEventListener('click',()=>{const p=$('#sonpan');p.hidden=!p.hidden});
+document.addEventListener('click',e=>{const c=e.composedPath();if(!c.includes($('#sonpan'))&&!c.includes($('#son')))$('#sonpan').hidden=true});
+function peintOu(){if(!fondu)son.volume=gain();peintVol();const qo=roleJ&&lien;if(qo!==vuQR){vuQR=qo;if(vue.v==='accueil')dessine(1)}const b=$('#ou'),p=$('#oupan');b.hidden=!dispo&&!distant&&!roleJ;b.setAttribute('aria-pressed',!!distant||roleJ);if(b.hidden)p.hidden=true;
+  p.innerHTML=roleJ?`<h2>${lien?'Scanne pour choisir la musique':'Cet appareil est le jukebox'}</h2>${lien?qr(INVITE):''}<p>${lien?'Les invités peuvent seulement ajouter des titres. Il faut être sur le Wi-Fi de la maison. Sans appareil photo, ouvre cette adresse :':'Le NAS ne répond pas, les téléphones ne peuvent pas le commander pour l\'instant.'}</p>${lien?`<p class="adr">${esc(INVITE.replace(/^https?:\/\//,''))}</p>`:''}<button class="lien" data-ou="fin">Ne plus être le jukebox</button>`
+    :`<h2>Où jouer la musique ?</h2><button class="lieu" data-ou="ici" aria-pressed="${!distant}"><b>Sur cet appareil</b></button><button class="lieu" data-ou="la" aria-pressed="${!!distant}"><b>Sur le jukebox du salon</b><small>${la?'Cet appareil sert de télécommande':'Il n\'est pas ouvert pour l\'instant'}</small></button>${Math.min(screen.width,screen.height)<500?'':'<button class="lien" data-ou="etre">Faire de cet appareil le jukebox</button>'}`}
 async function demande(){if(flux)return;try{const r=await fetch(RELAIS+'/ici',{cache:'no-store'});la=(await r.json()).jukebox;dispo=r.ok}catch(e){dispo=la=false}if(!flux)peintOu()}
 $('#ou').addEventListener('click',()=>{const p=$('#oupan');p.hidden=!p.hidden;if(!p.hidden)demande()});
-document.addEventListener('click',e=>{const c=e.composedPath(),p=$('#oupan');if(!c.includes(p)){if(!c.includes($('#ou')))p.hidden=true;return}
-  const b=e.target.closest('[data-ou]');if(!b)return;const o=b.dataset.ou;if(o==='etre')return devient();p.hidden=true;
+document.addEventListener('click',e=>{const c=e.composedPath(),p=$('#oupan');if(!c.includes(p)){if(e.target.closest('[data-qr]')){p.hidden=false;peintOu()}else if(!c.includes($('#ou')))p.hidden=true;return}
+  const b=e.target.closest('[data-ou]');if(!b)return;const o=b.dataset.ou;if(o==='etre')return devient();if(o==='fin'&&Date.now()-aLacher>5000){aLacher=Date.now();return dis('Touche encore pour que cet appareil ne soit plus le jukebox')}aLacher=0;p.hidden=true;
   if(o==='la')commande();else if(o==='ici')reprend();else{roleJ=false;memorise(localStorage,CLEROLE,'');raccroche();peintOu();demande()}});
 for(const t of ['seeked','durationchange','playing'])sur(t,()=>{if(roleJ)publie()});
 setInterval(()=>{if(distant)montreTemps()},500);
@@ -509,7 +547,7 @@ addEventListener('pagehide',()=>{if(flux)raccroche()});
 addEventListener('pageshow',e=>{if(e.persisted&&(roleJ||distant))ecoute(roleJ?'jukebox':'telecommande')});
 dessine();etat();suivi();
 try{roleJ=localStorage.getItem(CLEROLE)==='1'}catch(e){}
-if(roleJ){ecoute('jukebox');peintOu()}else{let t='';try{t=sessionStorage.getItem(CLETELE)}catch(e){}t?commande():demande()}
+if(roleJ){ecoute('jukebox');peintOu()}else{let t='';try{t=sessionStorage.getItem(CLETELE)}catch(e){}t||/^\?tele/.test(location.search)?commande():demande()}
 </script>
 </body>
 </html>
