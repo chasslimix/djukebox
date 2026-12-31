@@ -1,0 +1,44 @@
+/* Style « Pochette vivante » : le fond et la couleur d'accent suivent la pochette du morceau (voir pochette-vivante.js).
+   Pour revenir a l'ancien style, enlever de index.html les deux lignes qui appellent pochette-vivante. */
+@font-face{font-family:Outfit;src:url(outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--opaque:#26211f;--panneau:#ffffff14;--haut:#ffffff1f;--trait:#ffffff2e;--texte:#fff;--doux:#ffffffc4;--titre:Outfit,"Segoe UI",sans-serif}
+body{font-family:Outfit,Roboto,"Segoe UI",system-ui,sans-serif;isolation:isolate}
+.ambiance{position:fixed;inset:0;z-index:-1;background:center/cover;opacity:0;transition:opacity 1.2s}
+.ambiance.on{opacity:1}
+h1,h2,.djcarte b,.genre{font-weight:600;letter-spacing:-.015em}
+.barre nav button{border-radius:24px}.barre nav button[aria-current=page]{background:#fff;color:#1a1614}
+#q{border:0}
+.poch{border-radius:16px}.carte{border-radius:16px}.carte .poch{box-shadow:0 12px 26px #0005}.el .poch{border-radius:10px}#encours .poch{border-radius:12px}
+.djcarte{border:0;border-radius:22px}.djoui{background:linear-gradient(100deg,color-mix(in srgb,var(--ambre) 34%,transparent),#ffffff14)}
+.djcarte:not([data-qr]) svg{color:var(--ambre)}
+.genre{background:#ffffff1a!important;color:#fff;border-radius:20px;position:relative;overflow:hidden;height:92px;font-size:18px}
+.genre small{font-family:inherit;color:var(--doux)}
+.genre .poch{position:absolute;width:66px;height:66px;right:-6px;bottom:-12px;border-radius:9px;transform:rotate(14deg);box-shadow:-5px 5px 14px #0007}
+.contour,#auto button,.tris button{border-color:transparent;background:var(--haut)}.tris [aria-pressed=true]{background:var(--ambre)}#auto button{border-radius:24px}
+.periode select{border:0;background:var(--opaque)}
+.lance{background:var(--opaque);border-top:0;border-radius:22px 22px 0 0}
+.lig,.titre{border-color:#ffffff1c}
+aside{margin:14px 14px 14px 0;border:0;border-radius:26px;background:#0000004d;overflow:hidden}
+footer{margin:0 14px 14px;border-radius:26px;background:var(--opaque);padding-top:42px}
+#prog{left:24px;width:calc(100% - 48px);top:-2px}
+#prog::-webkit-slider-runnable-track{height:6px;border-radius:3px}#prog::-moz-range-track,#prog::-moz-range-progress{border-radius:3px}
+#prog::-webkit-slider-thumb{width:18px;height:18px;margin-top:-6px}
+#tc,#td{top:22px;font-size:14px}
+#oupan,#sonpan{background:var(--opaque);border:0;border-radius:24px;right:14px;bottom:150px}#msg{bottom:150px}
+.choix{border:0;background:#0006}
+/* Ecran de lecture : meme fond, et le vinyle sort de sa pochette */
+#grand{background:none}body:has(#grand:not([hidden])) :is(main,aside){visibility:hidden}
+.pochv{display:none}
+.vinyle .pochv{display:block;position:absolute;left:-4%;top:4%;width:92%;height:92%;z-index:3}
+.vinyle .pochv .poch{position:absolute;inset:0;width:100%;height:100%;border-radius:18px;box-shadow:0 20px 50px #0009;transition:opacity .8s}
+.vinyle #places{position:absolute;inset:0;transform:translateX(33%) scale(.9)}
+.vinyle #bras{display:none}
+.gt{position:relative;z-index:4}.gt h1{font-size:clamp(26px,5cqw,64px)}
+#autobtns{min-width:min-content}#autotxt{min-width:0}
+@container (min-aspect-ratio:6/5){.scene.vinyle{--c:min(40cqw,100cqh - 64px)}.vinyle+.gt{margin-left:calc(min(40cqw,100cqh - 64px)*.28)}}
+@container (max-aspect-ratio:6/5){.vinyle .pochv{left:0;top:9%;width:82%;height:82%}.vinyle #places{transform:translateX(20%) scale(.78)}}
+@media(max-width:1000px){aside{margin:0;border-radius:0;background:var(--opaque)}}
+@media(max-width:780px){footer{margin:0;border-radius:24px 24px 0 0;padding-top:40px}#prog{left:14px;width:calc(100% - 28px)}}
+@media(max-height:480px){footer{margin:0;border-radius:0;padding-top:34px}#prog{top:-10px}#tc,#td{top:14px}}
+#auto button{white-space:nowrap}#vue,#file{scrollbar-color:#ffffff59 transparent}
+@media(max-width:640px){.lance{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}}

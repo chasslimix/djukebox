@@ -35,7 +35,7 @@ def dossier(t, base, prefixe=''):
         else:
             with open(chemin, 'rb') as f:
                 b = f.read()
-            if not nom.lower().endswith('.png'):
+            if not nom.lower().endswith(('.png', '.woff2')):
                 b = b.replace(b'\r\n', b'\n')
             ajoute(t, dans, b, 0o755 if prefixe == 'scripts/' else 0o644)
 
