@@ -49,7 +49,28 @@ function pochettesGenres(){
     const st=Object.entries(n).sort((x,y)=>y[1]-x[1])[0];let l=st?melange(parStyle.get(st[0])||[]):[];if(!l.length)l=repli;const a=g.p?g:l.find(x=>!deja.has(x.id))||l[0];if(a){deja.add(a.id);choix.set(g.id,a)}}}
 function tuiles(){const l=document.querySelectorAll('.genre[data-al]');if(!l.length)return;if(!choix)pochettesGenres();
   l.forEach(b=>{const a=choix.get(+b.dataset.al);if(a&&!b.querySelector('.poch'))b.insertAdjacentHTML('beforeend',poch(a))})}
+// Page du DJ : une barre a deux curseurs a la place des deux listes d'annees. Aux deux bouts, toutes les annees sont prises
+function barreAnnees(focus){
+  const z=document.querySelector('.periode');if(!z||z.querySelector('.annees')||djAnnees.length<2)return;
+  const min=djAnnees[0],max=djAnnees[djAnnees.length-1],borne=v=>Math.min(max,Math.max(min,v)),el=(t,c)=>{const e=document.createElement(t);e.className=c||'';return e};
+  const v=reg.de?[borne(reg.de),borne(reg.a||max)]:[min,max],texte=el('b','anval'),barre=el('div','annees'),plein=el('i'),pos=y=>(y-min)/(max-min);
+  const c=['Première année','Dernière année'].map((nom,k)=>{const i=el('input');i.type='range';i.min=min;i.max=max;i.step=1;i.setAttribute('aria-label',nom);
+    i.addEventListener('input',()=>{bouge(k,+i.value)});i.addEventListener('change',e=>{e.stopPropagation();valide(k)});return i});
+  function peint(){c.forEach((i,k)=>{i.value=v[k]});plein.style.left=pos(v[0])*100+'%';plein.style.right=100-pos(v[1])*100+'%';
+    texte.textContent=v[0]===min&&v[1]===max?'Toutes les années':v[0]===v[1]?'Seulement '+v[0]:`De ${v[0]} à ${v[1]}`}
+  function bouge(k,y){v[k]=k?Math.max(v[0],borne(y)):Math.min(v[1],borne(y));peint()}
+  function valide(k){if(v[0]===min&&v[1]===max)reg.de=reg.a=0;else[reg.de,reg.a]=v;dessine(1);barreAnnees(k)}
+  // Le doigt attrape le curseur le plus proche, meme en touchant la barre a cote
+  let pris=null,depart=0;const annee=e=>{const r=barre.getBoundingClientRect();return Math.round(min+(e.clientX-r.left-16)/(r.width-32)*(max-min))};
+  barre.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();barre.setPointerCapture(e.pointerId);const y=depart=annee(e),a=Math.abs(y-v[0]),b=Math.abs(y-v[1]);
+    pris=a<b?0:b<a?1:y>v[1]?1:y<v[0]?0:-1;if(pris>=0)bouge(pris,y)});
+  barre.addEventListener('pointermove',e=>{if(pris===null)return;const y=annee(e);if(pris<0){if(y===depart)return;pris=y>depart?1:0}bouge(pris,y)});
+  barre.addEventListener('pointerup',()=>{const k=pris;pris=null;if(k!==null&&k>=0)valide()});
+  barre.addEventListener('pointercancel',()=>{if(pris!==null){pris=null;dessine(1)}});
+  const piste=el('div','piste');piste.append(plein);
+  for(let d=Math.ceil(min/10)*10;d<=max;d+=10){const s=el('span');s.textContent=d;s.style.left=pos(d)*100+'%';piste.append(s)}
+  barre.append(piste,...c);z.replaceChildren(texte,barre);peint();if(focus>=0)c[focus].focus()}
 new MutationObserver(suit).observe($('#encours'),{childList:true});
-new MutationObserver(tuiles).observe($('#vue'),{childList:true});
-suit();tuiles();
+new MutationObserver(()=>{tuiles();barreAnnees()}).observe($('#vue'),{childList:true});
+suit();tuiles();barreAnnees();
 })();
