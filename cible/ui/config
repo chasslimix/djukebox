@@ -1,1 +1,1 @@
-{".url":{"com.jukeboxsalon.app":{"title":"Jukebox du salon","desc":"Jukebox du salon","icon":"images/jukebox_{0}.png","type":"url","protocol":"http","port":"8091","url":"/Jukebox/","allUsers":true}}}
+{".url":{"com.jukeboxsalon.app":{"title":"DJukebox","desc":"DJukebox","icon":"images/jukebox_{0}.png","type":"url","protocol":"http","port":"8091","url":"/Jukebox/","allUsers":true}}}
